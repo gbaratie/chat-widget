@@ -26,4 +26,7 @@ const Template = (args) => renderWithAttributes("rasa-chatbot-widget")(args);
 
 // Export the story
 export const Playground = Template.bind({});
-Playground.args = {};
+Playground.args = {
+  serverUrl: 'http://localhost:5005',
+  restEnabled: true,
+};

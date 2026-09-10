@@ -12,7 +12,7 @@ type RasaChatbotWidgetEvents = {
     onChatWidgetHyperlinkClicked: EventName<CustomEvent<undefined>>;
     onChatWidgetFileStartedDownload: EventName<CustomEvent<undefined>>;
     onChatWidgetFeedbackSubmitted: EventName<CustomEvent<{
-        rating: 'positive' | 'negative';
+        rating: 'satisfied' | 'unsatisfied';
         helpful: boolean;
     }>>;
 };

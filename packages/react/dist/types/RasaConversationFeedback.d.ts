@@ -2,7 +2,7 @@ import { RasaConversationFeedback as RasaConversationFeedbackElement } from "@ra
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 type RasaConversationFeedbackEvents = {
     onFeedbackSubmitted: EventName<CustomEvent<{
-        rating: 'positive' | 'negative';
+        rating: 'satisfied' | 'unsatisfied';
         helpful: boolean;
     }>>;
 };

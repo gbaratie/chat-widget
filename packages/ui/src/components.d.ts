@@ -5,10 +5,10 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { CarouselElement, QuickReply, QuickReplyMessage } from "@rasahq/chat-widget-sdk";
-import { SenderType } from "@rasahq/chat-widget-sdk/dist/types/common.types";
-export { CarouselElement, QuickReply, QuickReplyMessage } from "@rasahq/chat-widget-sdk";
-export { SenderType } from "@rasahq/chat-widget-sdk/dist/types/common.types";
+import { unknown as CarouselElement, unknown as QuickReply, unknown as QuickReplyMessage } from "@rasahq/chat-widget-sdk";
+import { unknown as SenderType } from "@rasahq/chat-widget-sdk/dist/types/common.types";
+export { unknown as CarouselElement, unknown as QuickReply, unknown as QuickReplyMessage } from "@rasahq/chat-widget-sdk";
+export { unknown as SenderType } from "@rasahq/chat-widget-sdk/dist/types/common.types";
 export namespace Components {
     interface ChatMessage {
         /**

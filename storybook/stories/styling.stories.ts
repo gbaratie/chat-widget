@@ -9,8 +9,8 @@ export default {
     },
   },
   render: () => `
-    <rasa-chatbot-widget>
-      <style> 
+    <rasa-chatbot-widget server-url="http://localhost:5005" rest-enabled="true">
+      <style>
         :root {
           --color-primary: #FF0080;
           --color-secondary: #FFFF80;
