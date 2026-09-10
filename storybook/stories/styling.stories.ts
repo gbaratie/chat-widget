@@ -1,5 +1,5 @@
 export default {
-  title: "Custom Theme",
+  title: "Widget/Custom Theme",
   component: "rasa-chatbot-widget",
   parameters: {
     docs: {

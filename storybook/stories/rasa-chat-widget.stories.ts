@@ -7,7 +7,7 @@ import { renderWithAttributes } from "../utils/renderWithAttributes";
 
 // Default export for Storybook
 export default {
-  title: "Rasa Chat Widget",
+  title: "Widget/Rasa Chat Widget",
   component: "rasa-chatbot-widget",
   parameters: {
     docs: {
