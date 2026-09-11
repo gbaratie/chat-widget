@@ -474,6 +474,16 @@ export namespace Components {
          */
         "link": string;
     }
+    interface RasaMarkdownMessage {
+        /**
+          * When true, removes the card border and background (inline/bare variant).
+         */
+        "bare": boolean;
+        /**
+          * Raw Markdown string sent by the bot. Converted to HTML automatically by mdToHtml() before rendering. Pre-rendered HTML blocks (lines starting with a tag) are passed through as-is.
+         */
+        "html": string;
+    }
     interface RasaQuickReply {
         /**
           * Element key
@@ -828,6 +838,12 @@ declare global {
         prototype: HTMLRasaLinkButtonElement;
         new (): HTMLRasaLinkButtonElement;
     };
+    interface HTMLRasaMarkdownMessageElement extends Components.RasaMarkdownMessage, HTMLStencilElement {
+    }
+    var HTMLRasaMarkdownMessageElement: {
+        prototype: HTMLRasaMarkdownMessageElement;
+        new (): HTMLRasaMarkdownMessageElement;
+    };
     interface HTMLRasaQuickReplyElementEventMap {
         "quickReplySelected": {
     quickReply: QuickReply;
@@ -932,6 +948,7 @@ declare global {
         "rasa-image": HTMLRasaImageElement;
         "rasa-image-message": HTMLRasaImageMessageElement;
         "rasa-link-button": HTMLRasaLinkButtonElement;
+        "rasa-markdown-message": HTMLRasaMarkdownMessageElement;
         "rasa-quick-reply": HTMLRasaQuickReplyElement;
         "rasa-rating": HTMLRasaRatingElement;
         "rasa-session-divider": HTMLRasaSessionDividerElement;
@@ -1462,6 +1479,16 @@ declare namespace LocalJSX {
          */
         "link"?: string;
     }
+    interface RasaMarkdownMessage {
+        /**
+          * When true, removes the card border and background (inline/bare variant).
+         */
+        "bare"?: boolean;
+        /**
+          * Raw Markdown string sent by the bot. Converted to HTML automatically by mdToHtml() before rendering. Pre-rendered HTML blocks (lines starting with a tag) are passed through as-is.
+         */
+        "html"?: string;
+    }
     interface RasaQuickReply {
         /**
           * Element key
@@ -1604,6 +1631,7 @@ declare namespace LocalJSX {
         "rasa-image": RasaImage;
         "rasa-image-message": RasaImageMessage;
         "rasa-link-button": RasaLinkButton;
+        "rasa-markdown-message": RasaMarkdownMessage;
         "rasa-quick-reply": RasaQuickReply;
         "rasa-rating": RasaRating;
         "rasa-session-divider": RasaSessionDivider;
@@ -1641,6 +1669,7 @@ declare module "@stencil/core" {
             "rasa-image": LocalJSX.RasaImage & JSXBase.HTMLAttributes<HTMLRasaImageElement>;
             "rasa-image-message": LocalJSX.RasaImageMessage & JSXBase.HTMLAttributes<HTMLRasaImageMessageElement>;
             "rasa-link-button": LocalJSX.RasaLinkButton & JSXBase.HTMLAttributes<HTMLRasaLinkButtonElement>;
+            "rasa-markdown-message": LocalJSX.RasaMarkdownMessage & JSXBase.HTMLAttributes<HTMLRasaMarkdownMessageElement>;
             "rasa-quick-reply": LocalJSX.RasaQuickReply & JSXBase.HTMLAttributes<HTMLRasaQuickReplyElement>;
             "rasa-rating": LocalJSX.RasaRating & JSXBase.HTMLAttributes<HTMLRasaRatingElement>;
             "rasa-session-divider": LocalJSX.RasaSessionDivider & JSXBase.HTMLAttributes<HTMLRasaSessionDividerElement>;

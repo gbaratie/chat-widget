@@ -53,6 +53,7 @@
 
 - [rasa-session-divider](../components/session-devider)
 - [chat-message](../components/message)
+- [rasa-markdown-message](../components/markdown-message)
 - [rasa-text-message](../components/text-message)
 - [rasa-image-message](../components/image-message)
 - [rasa-video](../components/video)
@@ -75,6 +76,7 @@
 graph TD;
   rasa-chatbot-widget --> rasa-session-divider
   rasa-chatbot-widget --> chat-message
+  rasa-chatbot-widget --> rasa-markdown-message
   rasa-chatbot-widget --> rasa-text-message
   rasa-chatbot-widget --> rasa-image-message
   rasa-chatbot-widget --> rasa-video

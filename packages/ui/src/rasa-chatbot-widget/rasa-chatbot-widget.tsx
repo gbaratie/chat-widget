@@ -19,7 +19,8 @@ import {
   CsatLikeMessage,
 } from '../utils/csat';
 import { CONVERSATION_FEEDBACK_TIMINGS } from '../components/conversation-feedback/conversation-feedback.timings';
-import { DEBOUNCE_THRESHOLD, DISCONNECT_TIMEOUT } from './constants';
+import { DEBOUNCE_THRESHOLD, DISCONNECT_TIMEOUT, MARKDOWN_MESSAGE_TYPE } from './constants';
+import { looksLikeMarkdown } from '../utils/markdown-detector';
 
 /**
  * Wait long enough for both the popup's opacity fade AND the chat's slide
@@ -653,9 +654,22 @@ export class RasaChatbotWidget {
       case MESSAGE_TYPES.SESSION_DIVIDER:
         return <rasa-session-divider sessionStartDate={message.startDate} sessionStartedText={this.sessionStartedText} key={key}></rasa-session-divider>;
       case MESSAGE_TYPES.TEXT:
+        if (message.sender !== SENDER.USER && looksLikeMarkdown(message.text)) {
+          return (
+            <chat-message sender={message.sender} key={key} timestamp={message.timestamp}>
+              <rasa-markdown-message html={message.text}></rasa-markdown-message>
+            </chat-message>
+          );
+        }
         return (
           <chat-message sender={message.sender} key={key} timestamp={message.timestamp}>
             <rasa-text-message sender={message.sender} value={message.text} isHistory={isHistory}></rasa-text-message>
+          </chat-message>
+        );
+      case MARKDOWN_MESSAGE_TYPE:
+        return (
+          <chat-message sender={(message as any).sender} key={key} timestamp={(message as any).timestamp}>
+            <rasa-markdown-message html={(message as any).html}></rasa-markdown-message>
           </chat-message>
         );
       case MESSAGE_TYPES.IMAGE:
