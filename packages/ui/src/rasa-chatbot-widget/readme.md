@@ -64,7 +64,7 @@
 - [rasa-carousel](../components/carousel)
 - [rasa-rating](../components/rating)
 - [global-error-handler](../components/error-handler)
-- [rasa-typing-indicator](../components/typing-indicator)
+- [rasa-typing-indicator-v2](../components/typing-indicator-v2)
 - [rasa-conversation-feedback](../components/conversation-feedback)
 - rasa-icon-close-chat
 - rasa-icon-chat
@@ -87,7 +87,7 @@ graph TD;
   rasa-chatbot-widget --> rasa-carousel
   rasa-chatbot-widget --> rasa-rating
   rasa-chatbot-widget --> global-error-handler
-  rasa-chatbot-widget --> rasa-typing-indicator
+  rasa-chatbot-widget --> rasa-typing-indicator-v2
   rasa-chatbot-widget --> rasa-conversation-feedback
   rasa-chatbot-widget --> rasa-icon-close-chat
   rasa-chatbot-widget --> rasa-icon-chat
@@ -111,7 +111,6 @@ graph TD;
   rasa-link-button --> rasa-icon-external-link
   rasa-carousel --> rasa-image-message
   rasa-carousel --> rasa-icon-chevron-down
-  rasa-typing-indicator --> chat-message
   error-toast --> rasa-icon-danger
   error-toast --> rasa-text
   rasa-chat-input --> rasa-icon-paper-plane

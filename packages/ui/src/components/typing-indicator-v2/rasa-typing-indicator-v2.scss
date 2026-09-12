@@ -1,0 +1,86 @@
+// ----------------------------------------------------------------
+// rasa-typing-indicator-v2
+// Bivwak-style typing indicator: 3 bouncing dots + animated text label.
+// Source: bivwak-components/chatbot-widget.css section 10 (.cap-typing)
+// CSS tokens mapped to widget variables (--color-*, --font-family).
+// ----------------------------------------------------------------
+
+:host {
+  display: inline-block;
+}
+
+// Pill container — matches the bot message bubble shape
+.typing {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--message-robot-background-color, #f2f2f2);
+  border: 1px solid var(--color-secondary-20, #e0e0e0);
+  border-radius: 999px;
+  font-family: var(--font-family, system-ui, sans-serif);
+}
+
+// Dots — vertical bounce animation
+.typing__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-primary, #003964);
+  animation: typing-dot 1.2s infinite;
+
+  &:nth-child(2) { animation-delay: 0.15s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+// Label — shimmer text wave
+.typing__label {
+  margin-left: 6px;
+  font-size: 0.85em;
+  // Shimmer effect: gradient sweeps left→right over the text
+  color: var(--color-secondary-60, #666);
+  background-image: linear-gradient(
+    90deg,
+    var(--color-secondary-60, #888) 0%,
+    var(--color-secondary-60, #888) 35%,
+    var(--message-robot-color, #1a1a1a) 50%,
+    var(--color-secondary-60, #888) 65%,
+    var(--color-secondary-60, #888) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: typing-label 2s linear infinite;
+}
+
+@keyframes typing-label {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// Respect prefers-reduced-motion
+@media (prefers-reduced-motion: reduce) {
+  .typing__dot {
+    animation: none;
+    opacity: 0.6;
+  }
+
+  .typing__label {
+    animation: none;
+    -webkit-text-fill-color: var(--color-secondary-60, #666);
+    background-image: none;
+  }
+}

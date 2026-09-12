@@ -560,6 +560,12 @@ export namespace Components {
     }
     interface RasaTypingIndicator {
     }
+    interface RasaTypingIndicatorV2 {
+        /**
+          * Text label displayed next to the animated dots. Defaults to "Rédaction en cours…"
+         */
+        "label": string;
+    }
     interface RasaVideo {
         /**
           * Autoplay on load
@@ -917,6 +923,12 @@ declare global {
         prototype: HTMLRasaTypingIndicatorElement;
         new (): HTMLRasaTypingIndicatorElement;
     };
+    interface HTMLRasaTypingIndicatorV2Element extends Components.RasaTypingIndicatorV2, HTMLStencilElement {
+    }
+    var HTMLRasaTypingIndicatorV2Element: {
+        prototype: HTMLRasaTypingIndicatorV2Element;
+        new (): HTMLRasaTypingIndicatorV2Element;
+    };
     interface HTMLRasaVideoElement extends Components.RasaVideo, HTMLStencilElement {
     }
     var HTMLRasaVideoElement: {
@@ -955,6 +967,7 @@ declare global {
         "rasa-text": HTMLRasaTextElement;
         "rasa-text-message": HTMLRasaTextMessageElement;
         "rasa-typing-indicator": HTMLRasaTypingIndicatorElement;
+        "rasa-typing-indicator-v2": HTMLRasaTypingIndicatorV2Element;
         "rasa-video": HTMLRasaVideoElement;
     }
 }
@@ -1584,6 +1597,12 @@ declare namespace LocalJSX {
     }
     interface RasaTypingIndicator {
     }
+    interface RasaTypingIndicatorV2 {
+        /**
+          * Text label displayed next to the animated dots. Defaults to "Rédaction en cours…"
+         */
+        "label"?: string;
+    }
     interface RasaVideo {
         /**
           * Autoplay on load
@@ -1638,6 +1657,7 @@ declare namespace LocalJSX {
         "rasa-text": RasaText;
         "rasa-text-message": RasaTextMessage;
         "rasa-typing-indicator": RasaTypingIndicator;
+        "rasa-typing-indicator-v2": RasaTypingIndicatorV2;
         "rasa-video": RasaVideo;
     }
 }
@@ -1676,6 +1696,7 @@ declare module "@stencil/core" {
             "rasa-text": LocalJSX.RasaText & JSXBase.HTMLAttributes<HTMLRasaTextElement>;
             "rasa-text-message": LocalJSX.RasaTextMessage & JSXBase.HTMLAttributes<HTMLRasaTextMessageElement>;
             "rasa-typing-indicator": LocalJSX.RasaTypingIndicator & JSXBase.HTMLAttributes<HTMLRasaTypingIndicatorElement>;
+            "rasa-typing-indicator-v2": LocalJSX.RasaTypingIndicatorV2 & JSXBase.HTMLAttributes<HTMLRasaTypingIndicatorV2Element>;
             "rasa-video": LocalJSX.RasaVideo & JSXBase.HTMLAttributes<HTMLRasaVideoElement>;
         }
     }

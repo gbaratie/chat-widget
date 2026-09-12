@@ -754,7 +754,7 @@ export class RasaChatbotWidget {
             >
               {this.messageHistory.map((message, key) => this.renderMessage(message, true, key))}
               {this.cachedMessages}
-              {this.typingIndicator && <rasa-typing-indicator></rasa-typing-indicator>}
+              {this.typingIndicator && <rasa-typing-indicator-v2></rasa-typing-indicator-v2>}
               {this.showFeedback && this.isOpen && (
                 <rasa-conversation-feedback 
                   show={this.showFeedback}
