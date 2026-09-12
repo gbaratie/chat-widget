@@ -1,18 +1,33 @@
 /**
- * rasa-markdown-message — bloc de réponse en contenu riche (sortie Markdown).
+ * rasa-markdown-message — Bloc de réponse en contenu riche (sortie Markdown).
+ * Enveloppe le HTML Markdown dans .cap-markdown pour le style bivwak.
  *
- * Prop `html`  : chaîne Markdown brute (ou HTML pré-rendu) envoyée par le bot.
- *                Le composant convertit automatiquement le Markdown en HTML.
- * Prop `bare`  : true = variante sans cadre (pas de bordure ni fond de carte).
+ * Props disponibles :
+ * - html : Chaîne Markdown brute (ou HTML pré-rendu) envoyée par le bot.
+ *          Passer via JS setter el.html = "…" (pas via attribut HTML).
+ * - bare : true = variante sans cadre (pas de bordure ni fond de carte)
  *
- * NOTE : pour les chaînes multilignes, passer la valeur via JS (el.html = "…")
- * et non via attribut HTML — les sauts de ligne sont normalisés par le parser HTML.
+ * Éléments supportés : h1-h6, strong, em, blockquote imbriqué, ol/ul imbriqués,
+ *   hr, code inline, pre/code, liens, images, tableaux (text-align),
+ *   mark, sup, sub, del, kbd.
  */
 export default {
-  title: "Message Output Components/Rich Markdown Message",
+  title: 'Message Output Components/Rich Markdown Message',
   parameters: {
     docs: {
-      story: { height: "200px" },
+      story: { height: '200px' },
+    },
+  },
+  argTypes: {
+    html: {
+      control: { type: 'text' },
+      description: 'Contenu Markdown ou HTML (passer via JS setter el.html pour les multilignes)',
+      defaultValue: 'Votre **franchise vol** est de **150 €**.',
+    },
+    bare: {
+      control: { type: 'boolean' },
+      description: 'true = variante sans cadre (cap-markdown--bare)',
+      defaultValue: false,
     },
   },
 };

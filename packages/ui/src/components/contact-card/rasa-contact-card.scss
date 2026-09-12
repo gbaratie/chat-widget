@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: min(320px, 100%);
+  padding: 14px 16px;
+  background: var(--message-robot-background-color, #f7f8fa);
+  border: 1px solid var(--color-secondary-20, #e5e7eb);
+  border-radius: 12px;
+  font-family: var(--font-family, 'Lato', sans-serif);
+  color: var(--message-robot-color, #1b2430);
+}
+
+.contact__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--color-primary, #003964);
+  color: var(--color-secondary, #fff);
+  font-size: 0.82em;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.contact__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contact__name {
+  font-size: 0.95em;
+  font-weight: 700;
+}
+
+.contact__role {
+  font-size: 0.82em;
+  color: var(--color-secondary-50, #5c6470);
+  line-height: 1.35;
+}
+
+/* Canaux */
+.channels {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--color-secondary-20, #e5e7eb);
+  border-radius: 8px;
+  background: var(--color-secondary, #fff);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: var(--message-robot-color, #1b2430);
+  transition: background 0.12s, border-color 0.12s;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-primary, #003964);
+    background: color-mix(in srgb, var(--color-primary, #003964) 4%, white);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--advised {
+    border-color: var(--color-primary, #003964);
+    background: color-mix(in srgb, var(--color-primary, #003964) 6%, white);
+
+    .channel__name {
+      color: var(--color-primary, #003964);
+      font-weight: 700;
+    }
+  }
+}
+
+.channel__icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary, #003964);
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.channel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.channel__name {
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.channel__delay {
+  font-size: 0.8em;
+  color: var(--color-secondary-50, #5c6470);
+}

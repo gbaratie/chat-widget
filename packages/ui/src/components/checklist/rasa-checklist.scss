@@ -1,0 +1,143 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(320px, 100%);
+  font-family: var(--font-family, 'Lato', sans-serif);
+  color: var(--message-robot-color, #1b2430);
+}
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-secondary-20, #e5e7eb);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--message-robot-background-color, #f7f8fa);
+}
+
+.checklist__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-secondary-20, #e5e7eb);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  /* Couleur de l'icône selon le statut */
+  &--done .checklist__icon {
+    color: var(--color-primary, #003964);
+  }
+
+  &--todo .checklist__icon {
+    color: var(--color-secondary-40, #9ca3af);
+  }
+
+  &--rejected .checklist__icon {
+    color: var(--color-danger, #c6423f);
+  }
+}
+
+.checklist__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.checklist__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.checklist__label {
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.checklist__note {
+  font-size: 0.82em;
+  line-height: 1.45;
+  color: var(--color-secondary-50, #5c6470);
+}
+
+/* Bouton d'action */
+.btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  height: 32px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.82em;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--color-primary, #003964);
+  background: transparent;
+  color: var(--color-primary, #003964);
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-primary, #003964) 8%, transparent);
+  }
+}
+
+/* Barre de progression et résumé */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--message-robot-background-color, #f7f8fa);
+  border: 1px solid var(--color-secondary-20, #e5e7eb);
+  border-radius: 8px;
+  font-size: 0.82em;
+  color: var(--color-secondary-50, #5c6470);
+  font-weight: 600;
+  margin: 0;
+}
+
+.progress {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  appearance: none;
+  overflow: hidden;
+  background: var(--color-secondary-20, #e5e7eb);
+
+  &::-webkit-progress-bar {
+    background: var(--color-secondary-20, #e5e7eb);
+    border-radius: 999px;
+  }
+
+  &::-webkit-progress-value {
+    background: var(--color-primary, #003964);
+    border-radius: 999px;
+  }
+
+  &::-moz-progress-bar {
+    background: var(--color-primary, #003964);
+    border-radius: 999px;
+  }
+}

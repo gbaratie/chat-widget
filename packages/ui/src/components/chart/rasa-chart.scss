@@ -1,0 +1,164 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(320px, 100%);
+  padding: 14px 16px;
+  background: var(--message-robot-background-color, #f7f8fa);
+  border: 1px solid var(--color-secondary-20, #e5e7eb);
+  border-radius: 12px;
+  font-family: var(--font-family, 'Lato', sans-serif);
+  color: var(--message-robot-color, #1b2430);
+}
+
+.chart__title {
+  font-size: 0.87em;
+  font-weight: 700;
+}
+
+.chart__subtitle {
+  font-size: 0.82em;
+  color: var(--color-secondary-50, #5c6470);
+  margin-top: -6px;
+}
+
+/* ─── Donut ─── */
+.chart__donut-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.chart__donut {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chart__donut-hole {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: var(--message-robot-background-color, #f7f8fa);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart__donut-value {
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chart__donut-label {
+  font-size: 0.72em;
+  color: var(--color-secondary-50, #5c6470);
+}
+
+/* Légende */
+.chart__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82em;
+}
+
+.chart__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chart__legend-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chart__legend-value {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ─── Barres ─── */
+.chart__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 80px;
+}
+
+.chart__bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.chart__bar-value {
+  font-size: 0.75em;
+  font-weight: 600;
+  color: var(--message-robot-color, #1b2430);
+}
+
+.chart__bar {
+  width: 100%;
+  background: var(--color-secondary-20, #e5e7eb);
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+  transition: background 0.15s;
+
+  &--highlighted {
+    background: var(--color-primary, #003964);
+  }
+}
+
+.chart__bar-col:hover .chart__bar:not(.chart__bar--highlighted) {
+  background: var(--color-secondary-30, #d1d5db);
+}
+
+.chart__bar-label {
+  font-size: 0.72em;
+  color: var(--color-secondary-50, #5c6470);
+  text-align: center;
+}
+
+/* ─── Sparkline ─── */
+.chart__sparkline {
+  display: block;
+  width: 100%;
+  height: 56px;
+  overflow: visible;
+}
+
+.chart__sparkline-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78em;
+  color: var(--color-secondary-50, #5c6470);
+}

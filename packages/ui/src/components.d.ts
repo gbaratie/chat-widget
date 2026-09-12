@@ -5,12 +5,40 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { unknown as CarouselElement, unknown as QuickReply, unknown as QuickReplyMessage } from "@rasahq/chat-widget-sdk";
+import { CarouselElement, QuickReply, QuickReplyMessage } from "@rasahq/chat-widget-sdk";
+import { BarItem, DonutSegment, SparklinePoint } from "./components/chart/rasa-chart";
 import { MessageStyle } from "./rasa-chatbot-widget/constants";
-import { unknown as SenderType } from "@rasahq/chat-widget-sdk/dist/types/common.types";
-export { unknown as CarouselElement, unknown as QuickReply, unknown as QuickReplyMessage } from "@rasahq/chat-widget-sdk";
+import { ChecklistItem } from "./components/checklist/rasa-checklist";
+import { ClaimStatus } from "./components/claim-card/rasa-claim-card";
+import { StepItem } from "./components/steps/rasa-steps";
+import { CompareCriterion, CompareOffer } from "./components/compare-table/rasa-compare-table";
+import { Channel } from "./components/contact-card/rasa-contact-card";
+import { CoverageRow } from "./components/coverage-table/rasa-coverage-table";
+import { DeepLinkItem } from "./components/deep-link/rasa-deep-link";
+import { FormField } from "./components/inline-form/rasa-inline-form";
+import { LinkItem } from "./components/link-list/rasa-link-list";
+import { RetryState } from "./components/retry/rasa-retry";
+import { Source } from "./components/sources/rasa-sources";
+import { StepItem as StepItem1 } from "./components/steps/rasa-steps";
+import { SenderType } from "@rasahq/chat-widget-sdk/dist/types/common.types";
+import { UnavailableType } from "./components/unavailable/rasa-unavailable";
+export { CarouselElement, QuickReply, QuickReplyMessage } from "@rasahq/chat-widget-sdk";
+export { BarItem, DonutSegment, SparklinePoint } from "./components/chart/rasa-chart";
 export { MessageStyle } from "./rasa-chatbot-widget/constants";
-export { unknown as SenderType } from "@rasahq/chat-widget-sdk/dist/types/common.types";
+export { ChecklistItem } from "./components/checklist/rasa-checklist";
+export { ClaimStatus } from "./components/claim-card/rasa-claim-card";
+export { StepItem } from "./components/steps/rasa-steps";
+export { CompareCriterion, CompareOffer } from "./components/compare-table/rasa-compare-table";
+export { Channel } from "./components/contact-card/rasa-contact-card";
+export { CoverageRow } from "./components/coverage-table/rasa-coverage-table";
+export { DeepLinkItem } from "./components/deep-link/rasa-deep-link";
+export { FormField } from "./components/inline-form/rasa-inline-form";
+export { LinkItem } from "./components/link-list/rasa-link-list";
+export { RetryState } from "./components/retry/rasa-retry";
+export { Source } from "./components/sources/rasa-sources";
+export { StepItem as StepItem1 } from "./components/steps/rasa-steps";
+export { SenderType } from "@rasahq/chat-widget-sdk/dist/types/common.types";
+export { UnavailableType } from "./components/unavailable/rasa-unavailable";
 export namespace Components {
     interface ChatMessage {
         /**
@@ -55,6 +83,32 @@ export namespace Components {
           * List of carousel elements
          */
         "elements": CarouselElement[];
+    }
+    /**
+     * rasa-chart — Graphiques CSS/SVG pur (donut, barres, courbe de tendance).
+     * Aucune bibliothèque externe, rendu entièrement en CSS et SVG statique.
+     * @prop type     - Type : donut | bars | sparkline
+     * @prop heading  - Titre du graphique
+     * @prop subtitle - Sous-titre (sparkline uniquement)
+     * @prop ariaLabel - Description accessible complète du graphique
+     * Pour donut : prop `segments` [{ label, value (%), color? }]
+     *        prop `donutValue` (valeur centrale), `donutLabel` (libellé central)
+     * Pour bars  : prop `bars` [{ label, value, maxValue?, highlighted? }]
+     * Pour sparkline : prop `points` [{ label, value }]
+     *            prop `startLabel`, `endLabel`
+     */
+    interface RasaChart {
+        "ariaLabel": string;
+        "bars": BarItem[] | string;
+        "donutLabel": string;
+        "donutValue": string;
+        "endLabel": string;
+        "heading": string;
+        "points": SparklinePoint[] | string;
+        "segments": DonutSegment[] | string;
+        "startLabel": string;
+        "subtitle": string;
+        "type": 'donut' | 'bars' | 'sparkline';
     }
     interface RasaChatInput {
         /**
@@ -152,6 +206,111 @@ export namespace Components {
          */
         "widgetTitle": string;
     }
+    /**
+     * rasa-checklist — Checklist de pièces d'un dossier affichée dans un message bot.
+     * @prop items   - Tableau JSON des pièces [{ label, note, status, actionLabel? }]
+     * @prop summary - Texte résumé affiché sous la liste (ex: "2 sur 3 · plus qu'un document")
+     */
+    interface RasaChecklist {
+        /**
+          * Items de la checklist (JSON array ou objet JS)
+         */
+        "items": ChecklistItem[] | string;
+        /**
+          * Texte résumé affiché sous la liste
+         */
+        "summary": string;
+    }
+    /**
+     * rasa-claim-card — Carte de suivi de sinistre avec badge de statut.
+     * Intègre un rasa-steps optionnel pour le suivi détaillé.
+     * @prop ref          - Référence du dossier (ex: "Sinistre n° S-2026-000312")
+     * @prop claimTitle   - Titre du sinistre (ex: "Dégât des eaux — salle de bains")
+     * @prop status       - Statut : progress | success | info | warning | error | neutral
+     * @prop statusLabel  - Libellé du badge de statut (ex: "En cours")
+     * @prop meta         - Métadonnées (JSON array de strings, ex: ["Ouvert le 28 août 2026", "Contrat H-2026-004821"])
+     * @prop steps        - Étapes du suivi (JSON array StepItem[], voir rasa-steps)
+     * @prop ctaLabel     - Libellé du bouton d'action (ex: "Suivre le dossier")
+     * @prop ctaUrl       - URL du bouton (optionnel)
+     */
+    interface RasaClaimCard {
+        /**
+          * Référence du dossier (ex: "Sinistre n° S-2026-000312")
+         */
+        "claimRef": string;
+        /**
+          * Titre du sinistre
+         */
+        "claimTitle": string;
+        /**
+          * Libellé du bouton d'action
+         */
+        "ctaLabel": string;
+        /**
+          * URL du bouton d'action
+         */
+        "ctaUrl": string;
+        /**
+          * Métadonnées (JSON array de strings)
+         */
+        "meta": string[] | string;
+        /**
+          * Statut du badge
+         */
+        "status": ClaimStatus;
+        /**
+          * Libellé textuel du badge de statut
+         */
+        "statusLabel": string;
+        /**
+          * Étapes de suivi (JSON array StepItem[])
+         */
+        "steps": StepItem[] | string;
+    }
+    /**
+     * rasa-compare-table — Tableau comparatif d'offres.
+     * @prop offers    - JSON array des offres [{ name, price, advised? }]
+     * @prop criteria  - JSON array des critères [{ label, values[] }]
+     */
+    interface RasaCompareTable {
+        "criteria": CompareCriterion[] | string;
+        "offers": CompareOffer[] | string;
+    }
+    /**
+     * rasa-confirm-modal — Modal de confirmation (action avant irréversible).
+     * @prop heading       - Titre de la modal
+     * @prop text          - Texte explicatif
+     * @prop variant       - default | danger (bordure rouge)
+     * @prop confirmLabel  - Libellé du bouton de confirmation
+     * @prop cancelLabel   - Libellé du bouton d'annulation
+     * @prop fieldLabel    - Libellé du champ optionnel (ex: commentaire de dislike)
+     * @prop fieldPlaceholder - Placeholder du champ optionnel
+     * @event confirmed - Émis avec { fieldValue? } si champ présent
+     * @event cancelled - Émis au clic sur "Annuler"
+     */
+    interface RasaConfirmModal {
+        "cancelLabel": string;
+        "confirmLabel": string;
+        "fieldLabel": string;
+        "fieldPlaceholder": string;
+        "heading": string;
+        "text": string;
+        "variant": 'default' | 'danger';
+    }
+    /**
+     * rasa-contact-card — Carte contact et canaux d'escalade.
+     * @prop name     - Nom de l'interlocuteur
+     * @prop role     - Rôle/agence (ex: "Gestionnaire sinistres · agence de Lyon")
+     * @prop initials - Initiales de l'avatar (ex: "TB")
+     * @prop channels - Tableau JSON des canaux [{ name, delay?, advised?, disabled?, type? }]
+     * @event channelClicked - Émis au clic sur un canal avec { index, channel }
+     */
+    interface RasaContactCard {
+        "channels": Channel[] | string;
+        "initials": string;
+        "name": string;
+        "role": string;
+    }
     interface RasaConversationFeedback {
         /**
           * Text for the feedback question. If empty, component will not be shown.
@@ -169,6 +328,30 @@ export namespace Components {
           * Text for the thank you message. If empty, no thank you message will be shown.
          */
         "thankYouText": string;
+    }
+    /**
+     * rasa-coverage-table — Tableau de garanties affiché dans un message bot.
+     * @prop title  - Titre du tableau (ex: "Tableau de garanties")
+     * @prop rows   - Tableau JSON des garanties [{ name, ceiling, deductible }]
+     */
+    interface RasaCoverageTable {
+        /**
+          * Titre du tableau
+         */
+        "heading": string;
+        /**
+          * Lignes de garanties (JSON array)
+         */
+        "rows": CoverageRow[] | string;
+    }
+    /**
+     * rasa-deep-link — Lien profond vers un outil interne.
+     * Émet une intention (data-cap-intent) — jamais une URL réelle.
+     * @prop links - Tableau JSON de liens profonds [{ label, target?, intent, disabled?, iconType? }]
+     * @event deepLinkClicked - { intent, item } — émis au clic
+     */
+    interface RasaDeepLink {
+        "links": DeepLinkItem[] | string;
     }
     interface RasaFileDownloadMessage {
         /**
@@ -470,6 +653,32 @@ export namespace Components {
          */
         "width": number | string;
     }
+    /**
+     * rasa-inline-form — Formulaire inline affiché dans un message bot.
+     * @prop heading     - Titre du formulaire
+     * @prop fields      - Champs du formulaire (JSON array FormField[])
+     * @prop submitLabel - Libellé du bouton de soumission
+     * @prop action      - URL de soumission du formulaire (optionnel)
+     * @event formSubmit - Émis à la soumission avec un objet FormData-like { fieldName: value }
+     */
+    interface RasaInlineForm {
+        /**
+          * URL de soumission (optionnel)
+         */
+        "action": string;
+        /**
+          * Champs du formulaire (JSON array ou objet JS)
+         */
+        "fields": FormField[] | string;
+        /**
+          * Titre du formulaire
+         */
+        "heading": string;
+        /**
+          * Libellé du bouton de soumission
+         */
+        "submitLabel": string;
+    }
     interface RasaLinkButton {
         /**
           * Is button selected as option
@@ -480,6 +689,21 @@ export namespace Components {
          */
         "link": string;
     }
+    /**
+     * rasa-link-list — Liste de liens externes ou internes citée par le bot.
+     * @prop heading - Titre de la liste (ex: "Pages utiles")
+     * @prop links   - Tableau JSON des liens [{ label, domain?, href }]
+     */
+    interface RasaLinkList {
+        /**
+          * Titre de la liste
+         */
+        "heading": string;
+        /**
+          * Liens (JSON array ou objet JS)
+         */
+        "links": LinkItem[] | string;
+    }
     interface RasaMarkdownMessage {
         /**
           * When true, removes the card border and background (inline/bare variant).
@@ -489,6 +713,102 @@ export namespace Components {
           * Raw Markdown string sent by the bot. Converted to HTML automatically by mdToHtml() before rendering. Pre-rendered HTML blocks (lines starting with a tag) are passed through as-is.
          */
         "html": string;
+    }
+    /**
+     * rasa-notice-card — Carte notification affichée dans un message bot.
+     * Liseré orange à gauche (cap-card--notice), avec libellé, titre, texte et actions.
+     * @prop eyebrow         - Libellé catégorie (ex: "Notification")
+     * @prop lead            - Titre de la notification (en gras)
+     * @prop text            - Texte descriptif
+     * @prop primaryLabel    - Libellé du bouton primaire
+     * @prop primaryUrl      - URL du bouton primaire (optionnel)
+     * @prop secondaryLabel  - Libellé du bouton secondaire (optionnel)
+     * @prop secondaryUrl    - URL du bouton secondaire (optionnel)
+     */
+    interface RasaNoticeCard {
+        /**
+          * Libellé catégorie (ex: "Notification")
+         */
+        "eyebrow": string;
+        /**
+          * Titre / message principal de la notification
+         */
+        "lead": string;
+        /**
+          * Libellé du bouton d'action principal
+         */
+        "primaryLabel": string;
+        /**
+          * URL du bouton principal (optionnel)
+         */
+        "primaryUrl": string;
+        /**
+          * Libellé du bouton secondaire (optionnel)
+         */
+        "secondaryLabel": string;
+        /**
+          * URL du bouton secondaire (optionnel)
+         */
+        "secondaryUrl": string;
+        /**
+          * Texte descriptif secondaire
+         */
+        "text": string;
+    }
+    /**
+     * rasa-offer-card — Carte offre / tarif affichée dans un message bot.
+     * @prop eyebrow       - Libellé catégorie au-dessus du titre (ex: "Offre habitation")
+     * @prop title         - Titre principal de l'offre
+     * @prop priceAmount   - Montant du prix (ex: "24,90 €")
+     * @prop pricePeriod   - Période tarifaire (ex: "/mois")
+     * @prop text          - Texte descriptif de l'offre
+     * @prop badge         - Étiquette de statut (ex: "Éligible immédiatement")
+     * @prop ctaLabel      - Libellé du bouton d'action principal
+     * @prop ctaUrl        - URL cible du bouton (vide = emit event uniquement)
+     * @prop secondaryCtaLabel - Libellé du bouton secondaire optionnel
+     * @prop secondaryCtaUrl   - URL cible du bouton secondaire
+     */
+    interface RasaOfferCard {
+        /**
+          * Étiquette de statut (ex: "Éligible immédiatement")
+         */
+        "badge": string;
+        /**
+          * Libellé du bouton d'action principal
+         */
+        "ctaLabel": string;
+        /**
+          * URL cible du bouton principal (optionnel)
+         */
+        "ctaUrl": string;
+        /**
+          * Libellé catégorie affiché en haut de la carte (ex: "Offre habitation")
+         */
+        "eyebrow": string;
+        /**
+          * Titre principal de la carte offre
+         */
+        "heading": string;
+        /**
+          * Montant du prix (ex: "24,90 €")
+         */
+        "priceAmount": string;
+        /**
+          * Période du prix (ex: "/mois")
+         */
+        "pricePeriod": string;
+        /**
+          * Libellé du bouton secondaire (optionnel)
+         */
+        "secondaryCtaLabel": string;
+        /**
+          * URL cible du bouton secondaire (optionnel)
+         */
+        "secondaryCtaUrl": string;
+        /**
+          * Texte descriptif de l'offre
+         */
+        "text": string;
     }
     interface RasaQuickReply {
         /**
@@ -522,6 +842,30 @@ export namespace Components {
          */
         "text": string;
     }
+    /**
+     * rasa-retry — Composant d'erreur avec relance affiché dans un message bot.
+     * Indique ce qui a échoué et propose l'action de relance.
+     * @prop state       - État : idle (relance possible) | retrying | exhausted (épuisé)
+     * @prop message     - Message principal (ex: "La réponse n'a pas abouti.")
+     * @prop hint        - Texte d'aide (ex: "Votre question a bien été reçue...")
+     * @prop attempts    - Numéro de la tentative en cours (ex: 1)
+     * @prop maxAttempts - Nombre maximum de tentatives (ex: 3)
+     * @prop errorDetail - Détail technique pour le support (replié dans <details>)
+     * @prop retryLabel  - Libellé du bouton de relance (défaut: "Réessayer")
+     * @prop escalateLabel - Libellé du bouton d'escalade (ex: "Contacter un conseiller")
+     * @event retryClicked    - Émis au clic sur "Réessayer"
+     * @event escalateClicked - Émis au clic sur le bouton d'escalade
+     */
+    interface RasaRetry {
+        "attempts": number;
+        "errorDetail": string;
+        "escalateLabel": string;
+        "hint": string;
+        "maxAttempts": number;
+        "message": string;
+        "retryLabel": string;
+        "state": RetryState;
+    }
     interface RasaSessionDivider {
         /**
           * Session start datetime
@@ -531,6 +875,32 @@ export namespace Components {
           * Text to display before the session start date
          */
         "sessionStartedText": string;
+    }
+    /**
+     * rasa-sources — Sources de la réponse, repliables via <details>.
+     * Affiche un badge avec le nombre de sources et déploie la liste au clic.
+     * @prop sources  - Tableau JSON des sources [{ label, domain?, href }]
+     * @prop compact  - true = variante compacte (icône 28×28 px, sans libellé count)
+     */
+    interface RasaSources {
+        /**
+          * Variante compacte (pour la barre d'actions)
+         */
+        "compact": boolean;
+        /**
+          * Sources (JSON array ou objet JS)
+         */
+        "sources": Source[] | string;
+    }
+    /**
+     * rasa-steps — Liste ordonnée d'étapes d'un parcours affichée dans un message bot.
+     * @prop steps - Tableau JSON des étapes [{ label, note?, now?, status }]
+     */
+    interface RasaSteps {
+        /**
+          * Étapes du parcours (JSON array ou objet JS)
+         */
+        "steps": StepItem1[] | string;
     }
     interface RasaText {
         /**
@@ -586,6 +956,22 @@ export namespace Components {
          */
         "label": string;
     }
+    /**
+     * rasa-unavailable — Message d'indisponibilité du service.
+     * @prop type      - Type : outage | maintenance | quota
+     * @prop heading   - Titre du message
+     * @prop text      - Texte explicatif
+     * @prop when      - Quand reprendre (ex: "Réessayez dans quelques minutes")
+     * @prop ctaLabel  - Libellé du bouton d'action (ex: "Réessayer")
+     * @event actionClicked - Émis au clic sur le bouton
+     */
+    interface RasaUnavailable {
+        "ctaLabel": string;
+        "heading": string;
+        "text": string;
+        "type": UnavailableType;
+        "when": string;
+    }
     interface RasaVideo {
         /**
           * Autoplay on load
@@ -625,13 +1011,29 @@ export interface RasaChatbotWidgetCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLRasaChatbotWidgetElement;
 }
+export interface RasaConfirmModalCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLRasaConfirmModalElement;
+}
+export interface RasaContactCardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLRasaContactCardElement;
+}
 export interface RasaConversationFeedbackCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLRasaConversationFeedbackElement;
 }
+export interface RasaDeepLinkCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLRasaDeepLinkElement;
+}
 export interface RasaFileDownloadMessageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLRasaFileDownloadMessageElement;
+}
+export interface RasaInlineFormCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLRasaInlineFormElement;
 }
 export interface RasaQuickReplyCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -641,9 +1043,17 @@ export interface RasaRatingCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLRasaRatingElement;
 }
+export interface RasaRetryCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLRasaRetryElement;
+}
 export interface RasaTextCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLRasaTextElement;
+}
+export interface RasaUnavailableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLRasaUnavailableElement;
 }
 declare global {
     interface HTMLChatMessageElement extends Components.ChatMessage, HTMLStencilElement {
@@ -704,6 +1114,25 @@ declare global {
         prototype: HTMLRasaCarouselElement;
         new (): HTMLRasaCarouselElement;
     };
+    /**
+     * rasa-chart — Graphiques CSS/SVG pur (donut, barres, courbe de tendance).
+     * Aucune bibliothèque externe, rendu entièrement en CSS et SVG statique.
+     * @prop type     - Type : donut | bars | sparkline
+     * @prop heading  - Titre du graphique
+     * @prop subtitle - Sous-titre (sparkline uniquement)
+     * @prop ariaLabel - Description accessible complète du graphique
+     * Pour donut : prop `segments` [{ label, value (%), color? }]
+     *        prop `donutValue` (valeur centrale), `donutLabel` (libellé central)
+     * Pour bars  : prop `bars` [{ label, value, maxValue?, highlighted? }]
+     * Pour sparkline : prop `points` [{ label, value }]
+     *            prop `startLabel`, `endLabel`
+     */
+    interface HTMLRasaChartElement extends Components.RasaChart, HTMLStencilElement {
+    }
+    var HTMLRasaChartElement: {
+        prototype: HTMLRasaChartElement;
+        new (): HTMLRasaChartElement;
+    };
     interface HTMLRasaChatInputElementEventMap {
         "sendMessageHandler": string;
     }
@@ -746,6 +1175,101 @@ declare global {
         prototype: HTMLRasaChatbotWidgetElement;
         new (): HTMLRasaChatbotWidgetElement;
     };
+    /**
+     * rasa-checklist — Checklist de pièces d'un dossier affichée dans un message bot.
+     * @prop items   - Tableau JSON des pièces [{ label, note, status, actionLabel? }]
+     * @prop summary - Texte résumé affiché sous la liste (ex: "2 sur 3 · plus qu'un document")
+     */
+    interface HTMLRasaChecklistElement extends Components.RasaChecklist, HTMLStencilElement {
+    }
+    var HTMLRasaChecklistElement: {
+        prototype: HTMLRasaChecklistElement;
+        new (): HTMLRasaChecklistElement;
+    };
+    /**
+     * rasa-claim-card — Carte de suivi de sinistre avec badge de statut.
+     * Intègre un rasa-steps optionnel pour le suivi détaillé.
+     * @prop ref          - Référence du dossier (ex: "Sinistre n° S-2026-000312")
+     * @prop claimTitle   - Titre du sinistre (ex: "Dégât des eaux — salle de bains")
+     * @prop status       - Statut : progress | success | info | warning | error | neutral
+     * @prop statusLabel  - Libellé du badge de statut (ex: "En cours")
+     * @prop meta         - Métadonnées (JSON array de strings, ex: ["Ouvert le 28 août 2026", "Contrat H-2026-004821"])
+     * @prop steps        - Étapes du suivi (JSON array StepItem[], voir rasa-steps)
+     * @prop ctaLabel     - Libellé du bouton d'action (ex: "Suivre le dossier")
+     * @prop ctaUrl       - URL du bouton (optionnel)
+     */
+    interface HTMLRasaClaimCardElement extends Components.RasaClaimCard, HTMLStencilElement {
+    }
+    var HTMLRasaClaimCardElement: {
+        prototype: HTMLRasaClaimCardElement;
+        new (): HTMLRasaClaimCardElement;
+    };
+    /**
+     * rasa-compare-table — Tableau comparatif d'offres.
+     * @prop offers    - JSON array des offres [{ name, price, advised? }]
+     * @prop criteria  - JSON array des critères [{ label, values[] }]
+     */
+    interface HTMLRasaCompareTableElement extends Components.RasaCompareTable, HTMLStencilElement {
+    }
+    var HTMLRasaCompareTableElement: {
+        prototype: HTMLRasaCompareTableElement;
+        new (): HTMLRasaCompareTableElement;
+    };
+    interface HTMLRasaConfirmModalElementEventMap {
+        "confirmed": { fieldValue?: string };
+        "cancelled": void;
+    }
+    /**
+     * rasa-confirm-modal — Modal de confirmation (action avant irréversible).
+     * @prop heading       - Titre de la modal
+     * @prop text          - Texte explicatif
+     * @prop variant       - default | danger (bordure rouge)
+     * @prop confirmLabel  - Libellé du bouton de confirmation
+     * @prop cancelLabel   - Libellé du bouton d'annulation
+     * @prop fieldLabel    - Libellé du champ optionnel (ex: commentaire de dislike)
+     * @prop fieldPlaceholder - Placeholder du champ optionnel
+     * @event confirmed - Émis avec { fieldValue? } si champ présent
+     * @event cancelled - Émis au clic sur "Annuler"
+     */
+    interface HTMLRasaConfirmModalElement extends Components.RasaConfirmModal, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLRasaConfirmModalElementEventMap>(type: K, listener: (this: HTMLRasaConfirmModalElement, ev: RasaConfirmModalCustomEvent<HTMLRasaConfirmModalElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLRasaConfirmModalElementEventMap>(type: K, listener: (this: HTMLRasaConfirmModalElement, ev: RasaConfirmModalCustomEvent<HTMLRasaConfirmModalElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLRasaConfirmModalElement: {
+        prototype: HTMLRasaConfirmModalElement;
+        new (): HTMLRasaConfirmModalElement;
+    };
+    interface HTMLRasaContactCardElementEventMap {
+        "channelClicked": { index: number; channel: Channel };
+    }
+    /**
+     * rasa-contact-card — Carte contact et canaux d'escalade.
+     * @prop name     - Nom de l'interlocuteur
+     * @prop role     - Rôle/agence (ex: "Gestionnaire sinistres · agence de Lyon")
+     * @prop initials - Initiales de l'avatar (ex: "TB")
+     * @prop channels - Tableau JSON des canaux [{ name, delay?, advised?, disabled?, type? }]
+     * @event channelClicked - Émis au clic sur un canal avec { index, channel }
+     */
+    interface HTMLRasaContactCardElement extends Components.RasaContactCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLRasaContactCardElementEventMap>(type: K, listener: (this: HTMLRasaContactCardElement, ev: RasaContactCardCustomEvent<HTMLRasaContactCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLRasaContactCardElementEventMap>(type: K, listener: (this: HTMLRasaContactCardElement, ev: RasaContactCardCustomEvent<HTMLRasaContactCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLRasaContactCardElement: {
+        prototype: HTMLRasaContactCardElement;
+        new (): HTMLRasaContactCardElement;
+    };
     interface HTMLRasaConversationFeedbackElementEventMap {
         "feedbackSubmitted": { rating: 'satisfied' | 'unsatisfied'; helpful: boolean };
     }
@@ -762,6 +1286,40 @@ declare global {
     var HTMLRasaConversationFeedbackElement: {
         prototype: HTMLRasaConversationFeedbackElement;
         new (): HTMLRasaConversationFeedbackElement;
+    };
+    /**
+     * rasa-coverage-table — Tableau de garanties affiché dans un message bot.
+     * @prop title  - Titre du tableau (ex: "Tableau de garanties")
+     * @prop rows   - Tableau JSON des garanties [{ name, ceiling, deductible }]
+     */
+    interface HTMLRasaCoverageTableElement extends Components.RasaCoverageTable, HTMLStencilElement {
+    }
+    var HTMLRasaCoverageTableElement: {
+        prototype: HTMLRasaCoverageTableElement;
+        new (): HTMLRasaCoverageTableElement;
+    };
+    interface HTMLRasaDeepLinkElementEventMap {
+        "deepLinkClicked": { intent: string; item: DeepLinkItem };
+    }
+    /**
+     * rasa-deep-link — Lien profond vers un outil interne.
+     * Émet une intention (data-cap-intent) — jamais une URL réelle.
+     * @prop links - Tableau JSON de liens profonds [{ label, target?, intent, disabled?, iconType? }]
+     * @event deepLinkClicked - { intent, item } — émis au clic
+     */
+    interface HTMLRasaDeepLinkElement extends Components.RasaDeepLink, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLRasaDeepLinkElementEventMap>(type: K, listener: (this: HTMLRasaDeepLinkElement, ev: RasaDeepLinkCustomEvent<HTMLRasaDeepLinkElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLRasaDeepLinkElementEventMap>(type: K, listener: (this: HTMLRasaDeepLinkElement, ev: RasaDeepLinkCustomEvent<HTMLRasaDeepLinkElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLRasaDeepLinkElement: {
+        prototype: HTMLRasaDeepLinkElement;
+        new (): HTMLRasaDeepLinkElement;
     };
     interface HTMLRasaFileDownloadMessageElementEventMap {
         "fileDownloadStarted": undefined;
@@ -858,17 +1416,89 @@ declare global {
         prototype: HTMLRasaImageMessageElement;
         new (): HTMLRasaImageMessageElement;
     };
+    interface HTMLRasaInlineFormElementEventMap {
+        "formSubmit": Record<string, string>;
+    }
+    /**
+     * rasa-inline-form — Formulaire inline affiché dans un message bot.
+     * @prop heading     - Titre du formulaire
+     * @prop fields      - Champs du formulaire (JSON array FormField[])
+     * @prop submitLabel - Libellé du bouton de soumission
+     * @prop action      - URL de soumission du formulaire (optionnel)
+     * @event formSubmit - Émis à la soumission avec un objet FormData-like { fieldName: value }
+     */
+    interface HTMLRasaInlineFormElement extends Components.RasaInlineForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLRasaInlineFormElementEventMap>(type: K, listener: (this: HTMLRasaInlineFormElement, ev: RasaInlineFormCustomEvent<HTMLRasaInlineFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLRasaInlineFormElementEventMap>(type: K, listener: (this: HTMLRasaInlineFormElement, ev: RasaInlineFormCustomEvent<HTMLRasaInlineFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLRasaInlineFormElement: {
+        prototype: HTMLRasaInlineFormElement;
+        new (): HTMLRasaInlineFormElement;
+    };
     interface HTMLRasaLinkButtonElement extends Components.RasaLinkButton, HTMLStencilElement {
     }
     var HTMLRasaLinkButtonElement: {
         prototype: HTMLRasaLinkButtonElement;
         new (): HTMLRasaLinkButtonElement;
     };
+    /**
+     * rasa-link-list — Liste de liens externes ou internes citée par le bot.
+     * @prop heading - Titre de la liste (ex: "Pages utiles")
+     * @prop links   - Tableau JSON des liens [{ label, domain?, href }]
+     */
+    interface HTMLRasaLinkListElement extends Components.RasaLinkList, HTMLStencilElement {
+    }
+    var HTMLRasaLinkListElement: {
+        prototype: HTMLRasaLinkListElement;
+        new (): HTMLRasaLinkListElement;
+    };
     interface HTMLRasaMarkdownMessageElement extends Components.RasaMarkdownMessage, HTMLStencilElement {
     }
     var HTMLRasaMarkdownMessageElement: {
         prototype: HTMLRasaMarkdownMessageElement;
         new (): HTMLRasaMarkdownMessageElement;
+    };
+    /**
+     * rasa-notice-card — Carte notification affichée dans un message bot.
+     * Liseré orange à gauche (cap-card--notice), avec libellé, titre, texte et actions.
+     * @prop eyebrow         - Libellé catégorie (ex: "Notification")
+     * @prop lead            - Titre de la notification (en gras)
+     * @prop text            - Texte descriptif
+     * @prop primaryLabel    - Libellé du bouton primaire
+     * @prop primaryUrl      - URL du bouton primaire (optionnel)
+     * @prop secondaryLabel  - Libellé du bouton secondaire (optionnel)
+     * @prop secondaryUrl    - URL du bouton secondaire (optionnel)
+     */
+    interface HTMLRasaNoticeCardElement extends Components.RasaNoticeCard, HTMLStencilElement {
+    }
+    var HTMLRasaNoticeCardElement: {
+        prototype: HTMLRasaNoticeCardElement;
+        new (): HTMLRasaNoticeCardElement;
+    };
+    /**
+     * rasa-offer-card — Carte offre / tarif affichée dans un message bot.
+     * @prop eyebrow       - Libellé catégorie au-dessus du titre (ex: "Offre habitation")
+     * @prop title         - Titre principal de l'offre
+     * @prop priceAmount   - Montant du prix (ex: "24,90 €")
+     * @prop pricePeriod   - Période tarifaire (ex: "/mois")
+     * @prop text          - Texte descriptif de l'offre
+     * @prop badge         - Étiquette de statut (ex: "Éligible immédiatement")
+     * @prop ctaLabel      - Libellé du bouton d'action principal
+     * @prop ctaUrl        - URL cible du bouton (vide = emit event uniquement)
+     * @prop secondaryCtaLabel - Libellé du bouton secondaire optionnel
+     * @prop secondaryCtaUrl   - URL cible du bouton secondaire
+     */
+    interface HTMLRasaOfferCardElement extends Components.RasaOfferCard, HTMLStencilElement {
+    }
+    var HTMLRasaOfferCardElement: {
+        prototype: HTMLRasaOfferCardElement;
+        new (): HTMLRasaOfferCardElement;
     };
     interface HTMLRasaQuickReplyElementEventMap {
         "quickReplySelected": {
@@ -907,11 +1537,65 @@ declare global {
         prototype: HTMLRasaRatingElement;
         new (): HTMLRasaRatingElement;
     };
+    interface HTMLRasaRetryElementEventMap {
+        "retryClicked": void;
+        "escalateClicked": void;
+    }
+    /**
+     * rasa-retry — Composant d'erreur avec relance affiché dans un message bot.
+     * Indique ce qui a échoué et propose l'action de relance.
+     * @prop state       - État : idle (relance possible) | retrying | exhausted (épuisé)
+     * @prop message     - Message principal (ex: "La réponse n'a pas abouti.")
+     * @prop hint        - Texte d'aide (ex: "Votre question a bien été reçue...")
+     * @prop attempts    - Numéro de la tentative en cours (ex: 1)
+     * @prop maxAttempts - Nombre maximum de tentatives (ex: 3)
+     * @prop errorDetail - Détail technique pour le support (replié dans <details>)
+     * @prop retryLabel  - Libellé du bouton de relance (défaut: "Réessayer")
+     * @prop escalateLabel - Libellé du bouton d'escalade (ex: "Contacter un conseiller")
+     * @event retryClicked    - Émis au clic sur "Réessayer"
+     * @event escalateClicked - Émis au clic sur le bouton d'escalade
+     */
+    interface HTMLRasaRetryElement extends Components.RasaRetry, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLRasaRetryElementEventMap>(type: K, listener: (this: HTMLRasaRetryElement, ev: RasaRetryCustomEvent<HTMLRasaRetryElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLRasaRetryElementEventMap>(type: K, listener: (this: HTMLRasaRetryElement, ev: RasaRetryCustomEvent<HTMLRasaRetryElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLRasaRetryElement: {
+        prototype: HTMLRasaRetryElement;
+        new (): HTMLRasaRetryElement;
+    };
     interface HTMLRasaSessionDividerElement extends Components.RasaSessionDivider, HTMLStencilElement {
     }
     var HTMLRasaSessionDividerElement: {
         prototype: HTMLRasaSessionDividerElement;
         new (): HTMLRasaSessionDividerElement;
+    };
+    /**
+     * rasa-sources — Sources de la réponse, repliables via <details>.
+     * Affiche un badge avec le nombre de sources et déploie la liste au clic.
+     * @prop sources  - Tableau JSON des sources [{ label, domain?, href }]
+     * @prop compact  - true = variante compacte (icône 28×28 px, sans libellé count)
+     */
+    interface HTMLRasaSourcesElement extends Components.RasaSources, HTMLStencilElement {
+    }
+    var HTMLRasaSourcesElement: {
+        prototype: HTMLRasaSourcesElement;
+        new (): HTMLRasaSourcesElement;
+    };
+    /**
+     * rasa-steps — Liste ordonnée d'étapes d'un parcours affichée dans un message bot.
+     * @prop steps - Tableau JSON des étapes [{ label, note?, now?, status }]
+     */
+    interface HTMLRasaStepsElement extends Components.RasaSteps, HTMLStencilElement {
+    }
+    var HTMLRasaStepsElement: {
+        prototype: HTMLRasaStepsElement;
+        new (): HTMLRasaStepsElement;
     };
     interface HTMLRasaTextElementEventMap {
         "linkClicked": undefined;
@@ -955,6 +1639,32 @@ declare global {
         prototype: HTMLRasaTypingIndicatorV2Element;
         new (): HTMLRasaTypingIndicatorV2Element;
     };
+    interface HTMLRasaUnavailableElementEventMap {
+        "actionClicked": void;
+    }
+    /**
+     * rasa-unavailable — Message d'indisponibilité du service.
+     * @prop type      - Type : outage | maintenance | quota
+     * @prop heading   - Titre du message
+     * @prop text      - Texte explicatif
+     * @prop when      - Quand reprendre (ex: "Réessayez dans quelques minutes")
+     * @prop ctaLabel  - Libellé du bouton d'action (ex: "Réessayer")
+     * @event actionClicked - Émis au clic sur le bouton
+     */
+    interface HTMLRasaUnavailableElement extends Components.RasaUnavailable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLRasaUnavailableElementEventMap>(type: K, listener: (this: HTMLRasaUnavailableElement, ev: RasaUnavailableCustomEvent<HTMLRasaUnavailableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLRasaUnavailableElementEventMap>(type: K, listener: (this: HTMLRasaUnavailableElement, ev: RasaUnavailableCustomEvent<HTMLRasaUnavailableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLRasaUnavailableElement: {
+        prototype: HTMLRasaUnavailableElement;
+        new (): HTMLRasaUnavailableElement;
+    };
     interface HTMLRasaVideoElement extends Components.RasaVideo, HTMLStencilElement {
     }
     var HTMLRasaVideoElement: {
@@ -968,9 +1678,17 @@ declare global {
         "rasa-accordion": HTMLRasaAccordionElement;
         "rasa-button": HTMLRasaButtonElement;
         "rasa-carousel": HTMLRasaCarouselElement;
+        "rasa-chart": HTMLRasaChartElement;
         "rasa-chat-input": HTMLRasaChatInputElement;
         "rasa-chatbot-widget": HTMLRasaChatbotWidgetElement;
+        "rasa-checklist": HTMLRasaChecklistElement;
+        "rasa-claim-card": HTMLRasaClaimCardElement;
+        "rasa-compare-table": HTMLRasaCompareTableElement;
+        "rasa-confirm-modal": HTMLRasaConfirmModalElement;
+        "rasa-contact-card": HTMLRasaContactCardElement;
         "rasa-conversation-feedback": HTMLRasaConversationFeedbackElement;
+        "rasa-coverage-table": HTMLRasaCoverageTableElement;
+        "rasa-deep-link": HTMLRasaDeepLinkElement;
         "rasa-file-download-message": HTMLRasaFileDownloadMessageElement;
         "rasa-icon-arrows-contract": HTMLRasaIconArrowsContractElement;
         "rasa-icon-arrows-expand": HTMLRasaIconArrowsExpandElement;
@@ -985,16 +1703,24 @@ declare global {
         "rasa-icon-robot": HTMLRasaIconRobotElement;
         "rasa-image": HTMLRasaImageElement;
         "rasa-image-message": HTMLRasaImageMessageElement;
+        "rasa-inline-form": HTMLRasaInlineFormElement;
         "rasa-link-button": HTMLRasaLinkButtonElement;
+        "rasa-link-list": HTMLRasaLinkListElement;
         "rasa-markdown-message": HTMLRasaMarkdownMessageElement;
+        "rasa-notice-card": HTMLRasaNoticeCardElement;
+        "rasa-offer-card": HTMLRasaOfferCardElement;
         "rasa-quick-reply": HTMLRasaQuickReplyElement;
         "rasa-rating": HTMLRasaRatingElement;
+        "rasa-retry": HTMLRasaRetryElement;
         "rasa-session-divider": HTMLRasaSessionDividerElement;
+        "rasa-sources": HTMLRasaSourcesElement;
+        "rasa-steps": HTMLRasaStepsElement;
         "rasa-text": HTMLRasaTextElement;
         "rasa-text-message": HTMLRasaTextMessageElement;
         "rasa-text-message-v2": HTMLRasaTextMessageV2Element;
         "rasa-typing-indicator": HTMLRasaTypingIndicatorElement;
         "rasa-typing-indicator-v2": HTMLRasaTypingIndicatorV2Element;
+        "rasa-unavailable": HTMLRasaUnavailableElement;
         "rasa-video": HTMLRasaVideoElement;
     }
 }
@@ -1050,6 +1776,32 @@ declare namespace LocalJSX {
           * User clicked on link
          */
         "onLinkClicked"?: (event: RasaCarouselCustomEvent<undefined>) => void;
+    }
+    /**
+     * rasa-chart — Graphiques CSS/SVG pur (donut, barres, courbe de tendance).
+     * Aucune bibliothèque externe, rendu entièrement en CSS et SVG statique.
+     * @prop type     - Type : donut | bars | sparkline
+     * @prop heading  - Titre du graphique
+     * @prop subtitle - Sous-titre (sparkline uniquement)
+     * @prop ariaLabel - Description accessible complète du graphique
+     * Pour donut : prop `segments` [{ label, value (%), color? }]
+     *        prop `donutValue` (valeur centrale), `donutLabel` (libellé central)
+     * Pour bars  : prop `bars` [{ label, value, maxValue?, highlighted? }]
+     * Pour sparkline : prop `points` [{ label, value }]
+     *            prop `startLabel`, `endLabel`
+     */
+    interface RasaChart {
+        "ariaLabel"?: string;
+        "bars"?: BarItem[] | string;
+        "donutLabel"?: string;
+        "donutValue"?: string;
+        "endLabel"?: string;
+        "heading"?: string;
+        "points"?: SparklinePoint[] | string;
+        "segments"?: DonutSegment[] | string;
+        "startLabel"?: string;
+        "subtitle"?: string;
+        "type"?: 'donut' | 'bars' | 'sparkline';
     }
     interface RasaChatInput {
         /**
@@ -1187,6 +1939,114 @@ declare namespace LocalJSX {
          */
         "widgetTitle"?: string;
     }
+    /**
+     * rasa-checklist — Checklist de pièces d'un dossier affichée dans un message bot.
+     * @prop items   - Tableau JSON des pièces [{ label, note, status, actionLabel? }]
+     * @prop summary - Texte résumé affiché sous la liste (ex: "2 sur 3 · plus qu'un document")
+     */
+    interface RasaChecklist {
+        /**
+          * Items de la checklist (JSON array ou objet JS)
+         */
+        "items"?: ChecklistItem[] | string;
+        /**
+          * Texte résumé affiché sous la liste
+         */
+        "summary"?: string;
+    }
+    /**
+     * rasa-claim-card — Carte de suivi de sinistre avec badge de statut.
+     * Intègre un rasa-steps optionnel pour le suivi détaillé.
+     * @prop ref          - Référence du dossier (ex: "Sinistre n° S-2026-000312")
+     * @prop claimTitle   - Titre du sinistre (ex: "Dégât des eaux — salle de bains")
+     * @prop status       - Statut : progress | success | info | warning | error | neutral
+     * @prop statusLabel  - Libellé du badge de statut (ex: "En cours")
+     * @prop meta         - Métadonnées (JSON array de strings, ex: ["Ouvert le 28 août 2026", "Contrat H-2026-004821"])
+     * @prop steps        - Étapes du suivi (JSON array StepItem[], voir rasa-steps)
+     * @prop ctaLabel     - Libellé du bouton d'action (ex: "Suivre le dossier")
+     * @prop ctaUrl       - URL du bouton (optionnel)
+     */
+    interface RasaClaimCard {
+        /**
+          * Référence du dossier (ex: "Sinistre n° S-2026-000312")
+         */
+        "claimRef"?: string;
+        /**
+          * Titre du sinistre
+         */
+        "claimTitle"?: string;
+        /**
+          * Libellé du bouton d'action
+         */
+        "ctaLabel"?: string;
+        /**
+          * URL du bouton d'action
+         */
+        "ctaUrl"?: string;
+        /**
+          * Métadonnées (JSON array de strings)
+         */
+        "meta"?: string[] | string;
+        /**
+          * Statut du badge
+         */
+        "status"?: ClaimStatus;
+        /**
+          * Libellé textuel du badge de statut
+         */
+        "statusLabel"?: string;
+        /**
+          * Étapes de suivi (JSON array StepItem[])
+         */
+        "steps"?: StepItem[] | string;
+    }
+    /**
+     * rasa-compare-table — Tableau comparatif d'offres.
+     * @prop offers    - JSON array des offres [{ name, price, advised? }]
+     * @prop criteria  - JSON array des critères [{ label, values[] }]
+     */
+    interface RasaCompareTable {
+        "criteria"?: CompareCriterion[] | string;
+        "offers"?: CompareOffer[] | string;
+    }
+    /**
+     * rasa-confirm-modal — Modal de confirmation (action avant irréversible).
+     * @prop heading       - Titre de la modal
+     * @prop text          - Texte explicatif
+     * @prop variant       - default | danger (bordure rouge)
+     * @prop confirmLabel  - Libellé du bouton de confirmation
+     * @prop cancelLabel   - Libellé du bouton d'annulation
+     * @prop fieldLabel    - Libellé du champ optionnel (ex: commentaire de dislike)
+     * @prop fieldPlaceholder - Placeholder du champ optionnel
+     * @event confirmed - Émis avec { fieldValue? } si champ présent
+     * @event cancelled - Émis au clic sur "Annuler"
+     */
+    interface RasaConfirmModal {
+        "cancelLabel"?: string;
+        "confirmLabel"?: string;
+        "fieldLabel"?: string;
+        "fieldPlaceholder"?: string;
+        "heading"?: string;
+        "onCancelled"?: (event: RasaConfirmModalCustomEvent<void>) => void;
+        "onConfirmed"?: (event: RasaConfirmModalCustomEvent<{ fieldValue?: string }>) => void;
+        "text"?: string;
+        "variant"?: 'default' | 'danger';
+    }
+    /**
+     * rasa-contact-card — Carte contact et canaux d'escalade.
+     * @prop name     - Nom de l'interlocuteur
+     * @prop role     - Rôle/agence (ex: "Gestionnaire sinistres · agence de Lyon")
+     * @prop initials - Initiales de l'avatar (ex: "TB")
+     * @prop channels - Tableau JSON des canaux [{ name, delay?, advised?, disabled?, type? }]
+     * @event channelClicked - Émis au clic sur un canal avec { index, channel }
+     */
+    interface RasaContactCard {
+        "channels"?: Channel[] | string;
+        "initials"?: string;
+        "name"?: string;
+        "onChannelClicked"?: (event: RasaContactCardCustomEvent<{ index: number; channel: Channel }>) => void;
+        "role"?: string;
+    }
     interface RasaConversationFeedback {
         /**
           * Event emitted when feedback is submitted. The `rating` value matches the Rasa CALM `csat_score` slot vocabulary so it can be passed through unchanged.
@@ -1208,6 +2068,31 @@ declare namespace LocalJSX {
           * Text for the thank you message. If empty, no thank you message will be shown.
          */
         "thankYouText"?: string;
+    }
+    /**
+     * rasa-coverage-table — Tableau de garanties affiché dans un message bot.
+     * @prop title  - Titre du tableau (ex: "Tableau de garanties")
+     * @prop rows   - Tableau JSON des garanties [{ name, ceiling, deductible }]
+     */
+    interface RasaCoverageTable {
+        /**
+          * Titre du tableau
+         */
+        "heading"?: string;
+        /**
+          * Lignes de garanties (JSON array)
+         */
+        "rows"?: CoverageRow[] | string;
+    }
+    /**
+     * rasa-deep-link — Lien profond vers un outil interne.
+     * Émet une intention (data-cap-intent) — jamais une URL réelle.
+     * @prop links - Tableau JSON de liens profonds [{ label, target?, intent, disabled?, iconType? }]
+     * @event deepLinkClicked - { intent, item } — émis au clic
+     */
+    interface RasaDeepLink {
+        "links"?: DeepLinkItem[] | string;
+        "onDeepLinkClicked"?: (event: RasaDeepLinkCustomEvent<{ intent: string; item: DeepLinkItem }>) => void;
     }
     interface RasaFileDownloadMessage {
         /**
@@ -1513,6 +2398,36 @@ declare namespace LocalJSX {
          */
         "width"?: number | string;
     }
+    /**
+     * rasa-inline-form — Formulaire inline affiché dans un message bot.
+     * @prop heading     - Titre du formulaire
+     * @prop fields      - Champs du formulaire (JSON array FormField[])
+     * @prop submitLabel - Libellé du bouton de soumission
+     * @prop action      - URL de soumission du formulaire (optionnel)
+     * @event formSubmit - Émis à la soumission avec un objet FormData-like { fieldName: value }
+     */
+    interface RasaInlineForm {
+        /**
+          * URL de soumission (optionnel)
+         */
+        "action"?: string;
+        /**
+          * Champs du formulaire (JSON array ou objet JS)
+         */
+        "fields"?: FormField[] | string;
+        /**
+          * Titre du formulaire
+         */
+        "heading"?: string;
+        /**
+          * Émis à la soumission avec les valeurs saisies
+         */
+        "onFormSubmit"?: (event: RasaInlineFormCustomEvent<Record<string, string>>) => void;
+        /**
+          * Libellé du bouton de soumission
+         */
+        "submitLabel"?: string;
+    }
     interface RasaLinkButton {
         /**
           * Is button selected as option
@@ -1523,6 +2438,21 @@ declare namespace LocalJSX {
          */
         "link"?: string;
     }
+    /**
+     * rasa-link-list — Liste de liens externes ou internes citée par le bot.
+     * @prop heading - Titre de la liste (ex: "Pages utiles")
+     * @prop links   - Tableau JSON des liens [{ label, domain?, href }]
+     */
+    interface RasaLinkList {
+        /**
+          * Titre de la liste
+         */
+        "heading"?: string;
+        /**
+          * Liens (JSON array ou objet JS)
+         */
+        "links"?: LinkItem[] | string;
+    }
     interface RasaMarkdownMessage {
         /**
           * When true, removes the card border and background (inline/bare variant).
@@ -1532,6 +2462,102 @@ declare namespace LocalJSX {
           * Raw Markdown string sent by the bot. Converted to HTML automatically by mdToHtml() before rendering. Pre-rendered HTML blocks (lines starting with a tag) are passed through as-is.
          */
         "html"?: string;
+    }
+    /**
+     * rasa-notice-card — Carte notification affichée dans un message bot.
+     * Liseré orange à gauche (cap-card--notice), avec libellé, titre, texte et actions.
+     * @prop eyebrow         - Libellé catégorie (ex: "Notification")
+     * @prop lead            - Titre de la notification (en gras)
+     * @prop text            - Texte descriptif
+     * @prop primaryLabel    - Libellé du bouton primaire
+     * @prop primaryUrl      - URL du bouton primaire (optionnel)
+     * @prop secondaryLabel  - Libellé du bouton secondaire (optionnel)
+     * @prop secondaryUrl    - URL du bouton secondaire (optionnel)
+     */
+    interface RasaNoticeCard {
+        /**
+          * Libellé catégorie (ex: "Notification")
+         */
+        "eyebrow"?: string;
+        /**
+          * Titre / message principal de la notification
+         */
+        "lead"?: string;
+        /**
+          * Libellé du bouton d'action principal
+         */
+        "primaryLabel"?: string;
+        /**
+          * URL du bouton principal (optionnel)
+         */
+        "primaryUrl"?: string;
+        /**
+          * Libellé du bouton secondaire (optionnel)
+         */
+        "secondaryLabel"?: string;
+        /**
+          * URL du bouton secondaire (optionnel)
+         */
+        "secondaryUrl"?: string;
+        /**
+          * Texte descriptif secondaire
+         */
+        "text"?: string;
+    }
+    /**
+     * rasa-offer-card — Carte offre / tarif affichée dans un message bot.
+     * @prop eyebrow       - Libellé catégorie au-dessus du titre (ex: "Offre habitation")
+     * @prop title         - Titre principal de l'offre
+     * @prop priceAmount   - Montant du prix (ex: "24,90 €")
+     * @prop pricePeriod   - Période tarifaire (ex: "/mois")
+     * @prop text          - Texte descriptif de l'offre
+     * @prop badge         - Étiquette de statut (ex: "Éligible immédiatement")
+     * @prop ctaLabel      - Libellé du bouton d'action principal
+     * @prop ctaUrl        - URL cible du bouton (vide = emit event uniquement)
+     * @prop secondaryCtaLabel - Libellé du bouton secondaire optionnel
+     * @prop secondaryCtaUrl   - URL cible du bouton secondaire
+     */
+    interface RasaOfferCard {
+        /**
+          * Étiquette de statut (ex: "Éligible immédiatement")
+         */
+        "badge"?: string;
+        /**
+          * Libellé du bouton d'action principal
+         */
+        "ctaLabel"?: string;
+        /**
+          * URL cible du bouton principal (optionnel)
+         */
+        "ctaUrl"?: string;
+        /**
+          * Libellé catégorie affiché en haut de la carte (ex: "Offre habitation")
+         */
+        "eyebrow"?: string;
+        /**
+          * Titre principal de la carte offre
+         */
+        "heading"?: string;
+        /**
+          * Montant du prix (ex: "24,90 €")
+         */
+        "priceAmount"?: string;
+        /**
+          * Période du prix (ex: "/mois")
+         */
+        "pricePeriod"?: string;
+        /**
+          * Libellé du bouton secondaire (optionnel)
+         */
+        "secondaryCtaLabel"?: string;
+        /**
+          * URL cible du bouton secondaire (optionnel)
+         */
+        "secondaryCtaUrl"?: string;
+        /**
+          * Texte descriptif de l'offre
+         */
+        "text"?: string;
     }
     interface RasaQuickReply {
         /**
@@ -1576,6 +2602,32 @@ declare namespace LocalJSX {
          */
         "text"?: string;
     }
+    /**
+     * rasa-retry — Composant d'erreur avec relance affiché dans un message bot.
+     * Indique ce qui a échoué et propose l'action de relance.
+     * @prop state       - État : idle (relance possible) | retrying | exhausted (épuisé)
+     * @prop message     - Message principal (ex: "La réponse n'a pas abouti.")
+     * @prop hint        - Texte d'aide (ex: "Votre question a bien été reçue...")
+     * @prop attempts    - Numéro de la tentative en cours (ex: 1)
+     * @prop maxAttempts - Nombre maximum de tentatives (ex: 3)
+     * @prop errorDetail - Détail technique pour le support (replié dans <details>)
+     * @prop retryLabel  - Libellé du bouton de relance (défaut: "Réessayer")
+     * @prop escalateLabel - Libellé du bouton d'escalade (ex: "Contacter un conseiller")
+     * @event retryClicked    - Émis au clic sur "Réessayer"
+     * @event escalateClicked - Émis au clic sur le bouton d'escalade
+     */
+    interface RasaRetry {
+        "attempts"?: number;
+        "errorDetail"?: string;
+        "escalateLabel"?: string;
+        "hint"?: string;
+        "maxAttempts"?: number;
+        "message"?: string;
+        "onEscalateClicked"?: (event: RasaRetryCustomEvent<void>) => void;
+        "onRetryClicked"?: (event: RasaRetryCustomEvent<void>) => void;
+        "retryLabel"?: string;
+        "state"?: RetryState;
+    }
     interface RasaSessionDivider {
         /**
           * Session start datetime
@@ -1585,6 +2637,32 @@ declare namespace LocalJSX {
           * Text to display before the session start date
          */
         "sessionStartedText"?: string;
+    }
+    /**
+     * rasa-sources — Sources de la réponse, repliables via <details>.
+     * Affiche un badge avec le nombre de sources et déploie la liste au clic.
+     * @prop sources  - Tableau JSON des sources [{ label, domain?, href }]
+     * @prop compact  - true = variante compacte (icône 28×28 px, sans libellé count)
+     */
+    interface RasaSources {
+        /**
+          * Variante compacte (pour la barre d'actions)
+         */
+        "compact"?: boolean;
+        /**
+          * Sources (JSON array ou objet JS)
+         */
+        "sources"?: Source[] | string;
+    }
+    /**
+     * rasa-steps — Liste ordonnée d'étapes d'un parcours affichée dans un message bot.
+     * @prop steps - Tableau JSON des étapes [{ label, note?, now?, status }]
+     */
+    interface RasaSteps {
+        /**
+          * Étapes du parcours (JSON array ou objet JS)
+         */
+        "steps"?: StepItem1[] | string;
     }
     interface RasaText {
         /**
@@ -1648,6 +2726,23 @@ declare namespace LocalJSX {
          */
         "label"?: string;
     }
+    /**
+     * rasa-unavailable — Message d'indisponibilité du service.
+     * @prop type      - Type : outage | maintenance | quota
+     * @prop heading   - Titre du message
+     * @prop text      - Texte explicatif
+     * @prop when      - Quand reprendre (ex: "Réessayez dans quelques minutes")
+     * @prop ctaLabel  - Libellé du bouton d'action (ex: "Réessayer")
+     * @event actionClicked - Émis au clic sur le bouton
+     */
+    interface RasaUnavailable {
+        "ctaLabel"?: string;
+        "heading"?: string;
+        "onActionClicked"?: (event: RasaUnavailableCustomEvent<void>) => void;
+        "text"?: string;
+        "type"?: UnavailableType;
+        "when"?: string;
+    }
     interface RasaVideo {
         /**
           * Autoplay on load
@@ -1677,9 +2772,17 @@ declare namespace LocalJSX {
         "rasa-accordion": RasaAccordion;
         "rasa-button": RasaButton;
         "rasa-carousel": RasaCarousel;
+        "rasa-chart": RasaChart;
         "rasa-chat-input": RasaChatInput;
         "rasa-chatbot-widget": RasaChatbotWidget;
+        "rasa-checklist": RasaChecklist;
+        "rasa-claim-card": RasaClaimCard;
+        "rasa-compare-table": RasaCompareTable;
+        "rasa-confirm-modal": RasaConfirmModal;
+        "rasa-contact-card": RasaContactCard;
         "rasa-conversation-feedback": RasaConversationFeedback;
+        "rasa-coverage-table": RasaCoverageTable;
+        "rasa-deep-link": RasaDeepLink;
         "rasa-file-download-message": RasaFileDownloadMessage;
         "rasa-icon-arrows-contract": RasaIconArrowsContract;
         "rasa-icon-arrows-expand": RasaIconArrowsExpand;
@@ -1694,16 +2797,24 @@ declare namespace LocalJSX {
         "rasa-icon-robot": RasaIconRobot;
         "rasa-image": RasaImage;
         "rasa-image-message": RasaImageMessage;
+        "rasa-inline-form": RasaInlineForm;
         "rasa-link-button": RasaLinkButton;
+        "rasa-link-list": RasaLinkList;
         "rasa-markdown-message": RasaMarkdownMessage;
+        "rasa-notice-card": RasaNoticeCard;
+        "rasa-offer-card": RasaOfferCard;
         "rasa-quick-reply": RasaQuickReply;
         "rasa-rating": RasaRating;
+        "rasa-retry": RasaRetry;
         "rasa-session-divider": RasaSessionDivider;
+        "rasa-sources": RasaSources;
+        "rasa-steps": RasaSteps;
         "rasa-text": RasaText;
         "rasa-text-message": RasaTextMessage;
         "rasa-text-message-v2": RasaTextMessageV2;
         "rasa-typing-indicator": RasaTypingIndicator;
         "rasa-typing-indicator-v2": RasaTypingIndicatorV2;
+        "rasa-unavailable": RasaUnavailable;
         "rasa-video": RasaVideo;
     }
 }
@@ -1717,9 +2828,83 @@ declare module "@stencil/core" {
             "rasa-accordion": LocalJSX.RasaAccordion & JSXBase.HTMLAttributes<HTMLRasaAccordionElement>;
             "rasa-button": LocalJSX.RasaButton & JSXBase.HTMLAttributes<HTMLRasaButtonElement>;
             "rasa-carousel": LocalJSX.RasaCarousel & JSXBase.HTMLAttributes<HTMLRasaCarouselElement>;
+            /**
+             * rasa-chart — Graphiques CSS/SVG pur (donut, barres, courbe de tendance).
+             * Aucune bibliothèque externe, rendu entièrement en CSS et SVG statique.
+             * @prop type     - Type : donut | bars | sparkline
+             * @prop heading  - Titre du graphique
+             * @prop subtitle - Sous-titre (sparkline uniquement)
+             * @prop ariaLabel - Description accessible complète du graphique
+             * Pour donut : prop `segments` [{ label, value (%), color? }]
+             *        prop `donutValue` (valeur centrale), `donutLabel` (libellé central)
+             * Pour bars  : prop `bars` [{ label, value, maxValue?, highlighted? }]
+             * Pour sparkline : prop `points` [{ label, value }]
+             *            prop `startLabel`, `endLabel`
+             */
+            "rasa-chart": LocalJSX.RasaChart & JSXBase.HTMLAttributes<HTMLRasaChartElement>;
             "rasa-chat-input": LocalJSX.RasaChatInput & JSXBase.HTMLAttributes<HTMLRasaChatInputElement>;
             "rasa-chatbot-widget": LocalJSX.RasaChatbotWidget & JSXBase.HTMLAttributes<HTMLRasaChatbotWidgetElement>;
+            /**
+             * rasa-checklist — Checklist de pièces d'un dossier affichée dans un message bot.
+             * @prop items   - Tableau JSON des pièces [{ label, note, status, actionLabel? }]
+             * @prop summary - Texte résumé affiché sous la liste (ex: "2 sur 3 · plus qu'un document")
+             */
+            "rasa-checklist": LocalJSX.RasaChecklist & JSXBase.HTMLAttributes<HTMLRasaChecklistElement>;
+            /**
+             * rasa-claim-card — Carte de suivi de sinistre avec badge de statut.
+             * Intègre un rasa-steps optionnel pour le suivi détaillé.
+             * @prop ref          - Référence du dossier (ex: "Sinistre n° S-2026-000312")
+             * @prop claimTitle   - Titre du sinistre (ex: "Dégât des eaux — salle de bains")
+             * @prop status       - Statut : progress | success | info | warning | error | neutral
+             * @prop statusLabel  - Libellé du badge de statut (ex: "En cours")
+             * @prop meta         - Métadonnées (JSON array de strings, ex: ["Ouvert le 28 août 2026", "Contrat H-2026-004821"])
+             * @prop steps        - Étapes du suivi (JSON array StepItem[], voir rasa-steps)
+             * @prop ctaLabel     - Libellé du bouton d'action (ex: "Suivre le dossier")
+             * @prop ctaUrl       - URL du bouton (optionnel)
+             */
+            "rasa-claim-card": LocalJSX.RasaClaimCard & JSXBase.HTMLAttributes<HTMLRasaClaimCardElement>;
+            /**
+             * rasa-compare-table — Tableau comparatif d'offres.
+             * @prop offers    - JSON array des offres [{ name, price, advised? }]
+             * @prop criteria  - JSON array des critères [{ label, values[] }]
+             */
+            "rasa-compare-table": LocalJSX.RasaCompareTable & JSXBase.HTMLAttributes<HTMLRasaCompareTableElement>;
+            /**
+             * rasa-confirm-modal — Modal de confirmation (action avant irréversible).
+             * @prop heading       - Titre de la modal
+             * @prop text          - Texte explicatif
+             * @prop variant       - default | danger (bordure rouge)
+             * @prop confirmLabel  - Libellé du bouton de confirmation
+             * @prop cancelLabel   - Libellé du bouton d'annulation
+             * @prop fieldLabel    - Libellé du champ optionnel (ex: commentaire de dislike)
+             * @prop fieldPlaceholder - Placeholder du champ optionnel
+             * @event confirmed - Émis avec { fieldValue? } si champ présent
+             * @event cancelled - Émis au clic sur "Annuler"
+             */
+            "rasa-confirm-modal": LocalJSX.RasaConfirmModal & JSXBase.HTMLAttributes<HTMLRasaConfirmModalElement>;
+            /**
+             * rasa-contact-card — Carte contact et canaux d'escalade.
+             * @prop name     - Nom de l'interlocuteur
+             * @prop role     - Rôle/agence (ex: "Gestionnaire sinistres · agence de Lyon")
+             * @prop initials - Initiales de l'avatar (ex: "TB")
+             * @prop channels - Tableau JSON des canaux [{ name, delay?, advised?, disabled?, type? }]
+             * @event channelClicked - Émis au clic sur un canal avec { index, channel }
+             */
+            "rasa-contact-card": LocalJSX.RasaContactCard & JSXBase.HTMLAttributes<HTMLRasaContactCardElement>;
             "rasa-conversation-feedback": LocalJSX.RasaConversationFeedback & JSXBase.HTMLAttributes<HTMLRasaConversationFeedbackElement>;
+            /**
+             * rasa-coverage-table — Tableau de garanties affiché dans un message bot.
+             * @prop title  - Titre du tableau (ex: "Tableau de garanties")
+             * @prop rows   - Tableau JSON des garanties [{ name, ceiling, deductible }]
+             */
+            "rasa-coverage-table": LocalJSX.RasaCoverageTable & JSXBase.HTMLAttributes<HTMLRasaCoverageTableElement>;
+            /**
+             * rasa-deep-link — Lien profond vers un outil interne.
+             * Émet une intention (data-cap-intent) — jamais une URL réelle.
+             * @prop links - Tableau JSON de liens profonds [{ label, target?, intent, disabled?, iconType? }]
+             * @event deepLinkClicked - { intent, item } — émis au clic
+             */
+            "rasa-deep-link": LocalJSX.RasaDeepLink & JSXBase.HTMLAttributes<HTMLRasaDeepLinkElement>;
             "rasa-file-download-message": LocalJSX.RasaFileDownloadMessage & JSXBase.HTMLAttributes<HTMLRasaFileDownloadMessageElement>;
             "rasa-icon-arrows-contract": LocalJSX.RasaIconArrowsContract & JSXBase.HTMLAttributes<HTMLRasaIconArrowsContractElement>;
             "rasa-icon-arrows-expand": LocalJSX.RasaIconArrowsExpand & JSXBase.HTMLAttributes<HTMLRasaIconArrowsExpandElement>;
@@ -1734,16 +2919,94 @@ declare module "@stencil/core" {
             "rasa-icon-robot": LocalJSX.RasaIconRobot & JSXBase.HTMLAttributes<HTMLRasaIconRobotElement>;
             "rasa-image": LocalJSX.RasaImage & JSXBase.HTMLAttributes<HTMLRasaImageElement>;
             "rasa-image-message": LocalJSX.RasaImageMessage & JSXBase.HTMLAttributes<HTMLRasaImageMessageElement>;
+            /**
+             * rasa-inline-form — Formulaire inline affiché dans un message bot.
+             * @prop heading     - Titre du formulaire
+             * @prop fields      - Champs du formulaire (JSON array FormField[])
+             * @prop submitLabel - Libellé du bouton de soumission
+             * @prop action      - URL de soumission du formulaire (optionnel)
+             * @event formSubmit - Émis à la soumission avec un objet FormData-like { fieldName: value }
+             */
+            "rasa-inline-form": LocalJSX.RasaInlineForm & JSXBase.HTMLAttributes<HTMLRasaInlineFormElement>;
             "rasa-link-button": LocalJSX.RasaLinkButton & JSXBase.HTMLAttributes<HTMLRasaLinkButtonElement>;
+            /**
+             * rasa-link-list — Liste de liens externes ou internes citée par le bot.
+             * @prop heading - Titre de la liste (ex: "Pages utiles")
+             * @prop links   - Tableau JSON des liens [{ label, domain?, href }]
+             */
+            "rasa-link-list": LocalJSX.RasaLinkList & JSXBase.HTMLAttributes<HTMLRasaLinkListElement>;
             "rasa-markdown-message": LocalJSX.RasaMarkdownMessage & JSXBase.HTMLAttributes<HTMLRasaMarkdownMessageElement>;
+            /**
+             * rasa-notice-card — Carte notification affichée dans un message bot.
+             * Liseré orange à gauche (cap-card--notice), avec libellé, titre, texte et actions.
+             * @prop eyebrow         - Libellé catégorie (ex: "Notification")
+             * @prop lead            - Titre de la notification (en gras)
+             * @prop text            - Texte descriptif
+             * @prop primaryLabel    - Libellé du bouton primaire
+             * @prop primaryUrl      - URL du bouton primaire (optionnel)
+             * @prop secondaryLabel  - Libellé du bouton secondaire (optionnel)
+             * @prop secondaryUrl    - URL du bouton secondaire (optionnel)
+             */
+            "rasa-notice-card": LocalJSX.RasaNoticeCard & JSXBase.HTMLAttributes<HTMLRasaNoticeCardElement>;
+            /**
+             * rasa-offer-card — Carte offre / tarif affichée dans un message bot.
+             * @prop eyebrow       - Libellé catégorie au-dessus du titre (ex: "Offre habitation")
+             * @prop title         - Titre principal de l'offre
+             * @prop priceAmount   - Montant du prix (ex: "24,90 €")
+             * @prop pricePeriod   - Période tarifaire (ex: "/mois")
+             * @prop text          - Texte descriptif de l'offre
+             * @prop badge         - Étiquette de statut (ex: "Éligible immédiatement")
+             * @prop ctaLabel      - Libellé du bouton d'action principal
+             * @prop ctaUrl        - URL cible du bouton (vide = emit event uniquement)
+             * @prop secondaryCtaLabel - Libellé du bouton secondaire optionnel
+             * @prop secondaryCtaUrl   - URL cible du bouton secondaire
+             */
+            "rasa-offer-card": LocalJSX.RasaOfferCard & JSXBase.HTMLAttributes<HTMLRasaOfferCardElement>;
             "rasa-quick-reply": LocalJSX.RasaQuickReply & JSXBase.HTMLAttributes<HTMLRasaQuickReplyElement>;
             "rasa-rating": LocalJSX.RasaRating & JSXBase.HTMLAttributes<HTMLRasaRatingElement>;
+            /**
+             * rasa-retry — Composant d'erreur avec relance affiché dans un message bot.
+             * Indique ce qui a échoué et propose l'action de relance.
+             * @prop state       - État : idle (relance possible) | retrying | exhausted (épuisé)
+             * @prop message     - Message principal (ex: "La réponse n'a pas abouti.")
+             * @prop hint        - Texte d'aide (ex: "Votre question a bien été reçue...")
+             * @prop attempts    - Numéro de la tentative en cours (ex: 1)
+             * @prop maxAttempts - Nombre maximum de tentatives (ex: 3)
+             * @prop errorDetail - Détail technique pour le support (replié dans <details>)
+             * @prop retryLabel  - Libellé du bouton de relance (défaut: "Réessayer")
+             * @prop escalateLabel - Libellé du bouton d'escalade (ex: "Contacter un conseiller")
+             * @event retryClicked    - Émis au clic sur "Réessayer"
+             * @event escalateClicked - Émis au clic sur le bouton d'escalade
+             */
+            "rasa-retry": LocalJSX.RasaRetry & JSXBase.HTMLAttributes<HTMLRasaRetryElement>;
             "rasa-session-divider": LocalJSX.RasaSessionDivider & JSXBase.HTMLAttributes<HTMLRasaSessionDividerElement>;
+            /**
+             * rasa-sources — Sources de la réponse, repliables via <details>.
+             * Affiche un badge avec le nombre de sources et déploie la liste au clic.
+             * @prop sources  - Tableau JSON des sources [{ label, domain?, href }]
+             * @prop compact  - true = variante compacte (icône 28×28 px, sans libellé count)
+             */
+            "rasa-sources": LocalJSX.RasaSources & JSXBase.HTMLAttributes<HTMLRasaSourcesElement>;
+            /**
+             * rasa-steps — Liste ordonnée d'étapes d'un parcours affichée dans un message bot.
+             * @prop steps - Tableau JSON des étapes [{ label, note?, now?, status }]
+             */
+            "rasa-steps": LocalJSX.RasaSteps & JSXBase.HTMLAttributes<HTMLRasaStepsElement>;
             "rasa-text": LocalJSX.RasaText & JSXBase.HTMLAttributes<HTMLRasaTextElement>;
             "rasa-text-message": LocalJSX.RasaTextMessage & JSXBase.HTMLAttributes<HTMLRasaTextMessageElement>;
             "rasa-text-message-v2": LocalJSX.RasaTextMessageV2 & JSXBase.HTMLAttributes<HTMLRasaTextMessageV2Element>;
             "rasa-typing-indicator": LocalJSX.RasaTypingIndicator & JSXBase.HTMLAttributes<HTMLRasaTypingIndicatorElement>;
             "rasa-typing-indicator-v2": LocalJSX.RasaTypingIndicatorV2 & JSXBase.HTMLAttributes<HTMLRasaTypingIndicatorV2Element>;
+            /**
+             * rasa-unavailable — Message d'indisponibilité du service.
+             * @prop type      - Type : outage | maintenance | quota
+             * @prop heading   - Titre du message
+             * @prop text      - Texte explicatif
+             * @prop when      - Quand reprendre (ex: "Réessayez dans quelques minutes")
+             * @prop ctaLabel  - Libellé du bouton d'action (ex: "Réessayer")
+             * @event actionClicked - Émis au clic sur le bouton
+             */
+            "rasa-unavailable": LocalJSX.RasaUnavailable & JSXBase.HTMLAttributes<HTMLRasaUnavailableElement>;
             "rasa-video": LocalJSX.RasaVideo & JSXBase.HTMLAttributes<HTMLRasaVideoElement>;
         }
     }

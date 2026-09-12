@@ -1,0 +1,132 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(320px, 100%);
+  padding: 16px;
+  background: var(--message-robot-background-color, #f7f8fa);
+  border: 1px solid var(--color-secondary-20, #e5e7eb);
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: var(--font-family, 'Lato', sans-serif);
+  color: var(--message-robot-color, #1b2430);
+}
+
+.card__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-secondary-50, #5c6470);
+}
+
+.card__title {
+  margin: 0;
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.card__text {
+  margin: 0;
+  font-size: 0.87em;
+  line-height: 1.55;
+  color: var(--color-secondary-50, #5c6470);
+}
+
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Prix */
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+}
+
+.price__amount {
+  font-size: 1.7em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-primary, #003964);
+}
+
+.price__period {
+  font-size: 0.87em;
+  color: var(--color-secondary-50, #5c6470);
+}
+
+/* Badge statut */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 6px 8px;
+  background: color-mix(in srgb, var(--color-primary, #003964) 12%, white);
+  border-radius: 999px;
+  font-size: 0.87em;
+  font-weight: 600;
+  color: var(--color-primary, #003964);
+  margin: 0;
+}
+
+.badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  height: 44px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.93em;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+  &--solid {
+    background: var(--color-primary, #003964);
+    color: var(--color-secondary, #fff);
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    color: var(--color-primary, #003964);
+    border-color: var(--color-primary, #003964);
+
+    &:hover {
+      background: color-mix(in srgb, var(--color-primary, #003964) 8%, transparent);
+    }
+  }
+
+  &--lg {
+    padding: 0 20px;
+    height: 48px;
+    font-size: 1em;
+  }
+}

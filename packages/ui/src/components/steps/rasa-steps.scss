@@ -1,0 +1,122 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  max-width: min(320px, 100%);
+  list-style: none;
+  counter-reset: step-counter;
+  font-family: var(--font-family, 'Lato', sans-serif);
+  color: var(--message-robot-color, #1b2430);
+}
+
+.steps__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 16px;
+  counter-increment: step-counter;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+/* Marqueur circulaire */
+.steps__marker {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--message-robot-background-color, #f7f8fa);
+  border: 1.5px solid var(--color-secondary-20, #e5e7eb);
+  border-radius: 999px;
+  color: var(--color-secondary-50, #5c6470);
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1;
+
+  /* Numéro automatique quand vide */
+  &::before {
+    content: counter(step-counter);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
+  /* Ligne verticale entre les étapes */
+  .steps__item:not(:last-child) & {
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 1px;
+      height: calc(16px + 1px);
+      margin-left: -0.5px;
+      background: var(--color-secondary-20, #e5e7eb);
+    }
+  }
+}
+
+/* Statut done */
+.steps__item--done .steps__marker {
+  background: var(--color-primary, #003964);
+  border-color: var(--color-primary, #003964);
+  color: var(--color-secondary, #fff);
+
+  &::before {
+    content: none;
+  }
+}
+
+/* Statut current */
+.steps__item--current .steps__marker {
+  background: var(--color-primary, #003964);
+  border-color: var(--color-primary, #003964);
+  color: var(--color-secondary, #fff);
+}
+
+/* Corps de l'étape */
+.steps__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.steps__label {
+  font-size: 0.93em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.steps__item--todo .steps__label {
+  font-weight: 500;
+  color: var(--color-secondary-50, #5c6470);
+}
+
+.steps__now {
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--color-primary, #003964);
+}
+
+.steps__note {
+  font-size: 0.82em;
+  line-height: 1.4;
+  color: var(--color-secondary-50, #5c6470);
+}

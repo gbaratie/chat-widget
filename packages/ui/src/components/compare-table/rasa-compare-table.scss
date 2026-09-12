@@ -1,0 +1,100 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.compare {
+  max-width: 100%;
+  overflow-x: auto;
+  font-family: var(--font-family, 'Lato', sans-serif);
+  color: var(--message-robot-color, #1b2430);
+}
+
+.compare__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  border: 1px solid var(--color-secondary-20, #e5e7eb);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.compare__offer {
+  padding: 10px 12px;
+  text-align: center;
+  font-weight: 700;
+  background: var(--message-robot-background-color, #f7f8fa);
+  border-bottom: 1px solid var(--color-secondary-20, #e5e7eb);
+  border-left: 1px solid var(--color-secondary-20, #e5e7eb);
+  font-size: 0.9em;
+
+  &--advised {
+    background: color-mix(in srgb, var(--color-primary, #003964) 8%, white);
+    border-top: 2px solid var(--color-primary, #003964);
+  }
+}
+
+.compare__advice {
+  display: block;
+  font-size: 0.75em;
+  font-weight: 600;
+  color: var(--color-primary, #003964);
+  margin-bottom: 2px;
+}
+
+.compare__price {
+  display: block;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--color-primary, #003964);
+  margin-top: 2px;
+}
+
+.compare__crit {
+  padding: 10px 12px;
+  font-size: 0.87em;
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-secondary-20, #e5e7eb);
+  border-right: 1px solid var(--color-secondary-20, #e5e7eb);
+  background: var(--color-secondary-10, #f3f4f6);
+  white-space: normal;
+}
+
+tbody tr td {
+  padding: 8px 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--color-secondary-20, #e5e7eb);
+  border-left: 1px solid var(--color-secondary-20, #e5e7eb);
+}
+
+tbody tr:last-child td,
+tbody tr:last-child th {
+  border-bottom: none;
+}
+
+/* Cellules valeur */
+.cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.87em;
+  font-weight: 600;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  &--yes {
+    color: #065f46;
+  }
+
+  &--no {
+    color: var(--color-danger, #c6423f);
+  }
+
+  &--text {
+    color: var(--message-robot-color, #1b2430);
+  }
+}
