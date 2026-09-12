@@ -7,30 +7,35 @@
 
 ## Properties
 
-| Property                  | Attribute                   | Description                                                                                                                                            | Type           | Default                    |
-| ------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- | -------------------------- |
-| `authenticationToken`     | `authentication-token`      | User authentication token                                                                                                                              | `string`       | `''`                       |
-| `autoOpen`                | `auto-open`                 | If set to True, it will open the chat, triggering the 'initialPayload' immediately if set.                                                             | `boolean`      | `false`                    |
-| `botIcon`                 | `bot-icon`                  | Static icon for the chatbot                                                                                                                            | `string`       | `''`                       |
-| `displayTimestamp`        | `display-timestamp`         | Indicates if a message timestamp should be displayed                                                                                                   | `boolean`      | `false`                    |
-| `enableFeedback`          | `enable-feedback`           | If set to True, shows conversation feedback component at the bottom of the chat.                                                                       | `boolean`      | `false`                    |
-| `errorMessage`            | `error-message`             | Message that should be displayed if an error occurs                                                                                                    | `string`       | `'Something bad happened'` |
-| `feedbackQuestionText`    | `feedback-question-text`    | Text for the feedback question. If empty, feedback component will not be shown.                                                                        | `string`       | `''`                       |
-| `feedbackThankYouText`    | `feedback-thank-you-text`   | Text for the thank you message after feedback submission. If empty, no thank you message will be shown.                                                | `string`       | `''`                       |
-| `fontFamily`              | `font-family`               | Font family to use for the widget. Defaults to 'Lato, sans-serif'                                                                                      | `string`       | `'Lato, sans-serif'`       |
-| `initialPayload`          | `initial-payload`           | Data that should be sent on Chat Widget initialization                                                                                                 | `string`       | `''`                       |
-| `inputMessagePlaceholder` | `input-message-placeholder` | Message placeholder for input                                                                                                                          | `string`       | `'Type your message here'` |
-| `messageDelay`            | `message-delay`             | Indicates time between message is received and printed.                                                                                                | `number`       | `600`                      |
-| `messageStyle`            | `message-style`             | Visual style for text messages. 'v1' uses the original bubble style; 'v2' uses the bivwak-style layout with avatar + rounded bubble. Defaults to 'v2'. | `"v1" \| "v2"` | `MESSAGE_STYLE_V2`         |
-| `messageTimestamp`        | `message-timestamp`         | Format of the message timestamp                                                                                                                        | `string`       | `''`                       |
-| `restEnabled`             | `rest-enabled`              | If set to True, instead of the default WebSocket communication, the widget will use the HTTP protocol.                                                 | `boolean`      | `false`                    |
-| `senderId`                | `sender-id`                 | ID of a user engaged with the Chat Widget                                                                                                              | `string`       | `''`                       |
-| `serverUrl` _(required)_  | `server-url`                | Url of the Rasa chatbot backend server (example: https://example.com)                                                                                  | `string`       | `undefined`                |
-| `sessionStartedText`      | `session-started-text`      | Text to display before the session start date in session divider                                                                                       | `string`       | `'Session started on'`     |
-| `streamMessages`          | `stream-messages`           | If set to True, bot messages will be received as stream (printing word by word).                                                                       | `boolean`      | `false`                    |
-| `toggleFullScreen`        | `toggle-full-screen`        | Indicates whether the chat messenger can be toggled to full screen mode.                                                                               | `boolean`      | `false`                    |
-| `widgetIcon`              | `widget-icon`               | Static icon for the widget                                                                                                                             | `string`       | `''`                       |
-| `widgetTitle`             | `widget-title`              | Title of the Chat Widget                                                                                                                               | `string`       | `'Rasa Widget'`            |
+| Property                  | Attribute                   | Description                                                                                                                                                                                                                | Type                                        | Default                    |
+| ------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | -------------------------- |
+| `authenticationToken`     | `authentication-token`      | User authentication token                                                                                                                                                                                                  | `string`                                    | `''`                       |
+| `autoOpen`                | `auto-open`                 | If set to True, it will open the chat, triggering the 'initialPayload' immediately if set.                                                                                                                                 | `boolean`                                   | `false`                    |
+| `botIcon`                 | `bot-icon`                  | Static icon for the chatbot                                                                                                                                                                                                | `string`                                    | `''`                       |
+| `capBubbleRadius`         | `cap-bubble-radius`         | Corner radius preset for message bubbles. `'sharp'` \| `'small'` \| `'medium'` (default) \| `'round'`. Sets the `data-cap-radius` attribute on the host element.                                                           | `"medium" \| "round" \| "sharp" \| "small"` | `CAP_BUBBLE_RADIUS_MEDIUM` |
+| `capBubbles`              | `cap-bubbles`               | When set to `false`, removes the bubble background and border from messages, displaying plain text. Sets `data-cap-bubbles="off"` on the host element.                                                                     | `boolean`                                   | `true`                     |
+| `capDensity`              | `cap-density`               | Spacing density preset. `'compact'` \| `'comfortable'` (default) \| `'spacious'`. Sets the `data-cap-density` attribute on the host element.                                                                               | `"comfortable" \| "compact" \| "spacious"`  | `CAP_DENSITY_COMFORTABLE`  |
+| `capTheme`                | `cap-theme`                 | Colour scheme for the widget. `'light'` (default) or `'dark'`. Sets the `data-cap-theme` attribute on the host element.                                                                                                    | `"dark" \| "light"`                         | `CAP_THEME_LIGHT`          |
+| `displayTimestamp`        | `display-timestamp`         | Indicates if a message timestamp should be displayed                                                                                                                                                                       | `boolean`                                   | `false`                    |
+| `enableFeedback`          | `enable-feedback`           | If set to True, shows conversation feedback component at the bottom of the chat.                                                                                                                                           | `boolean`                                   | `false`                    |
+| `enableFullscreen`        | `enable-fullscreen`         | When set to `true`, shows a fullscreen toggle button in the messenger header, allowing the user to expand/collapse the widget to full screen. Mirrors the `enableFullscreen` option from bivwak-components.                | `boolean`                                   | `false`                    |
+| `enableSettings`          | `enable-settings`           | When set to `true`, shows a settings (⚙) button in the messenger header, opening a panel where the user can adjust theme, message bubbles, radius and density. Mirrors the `enableSettings` option from bivwak-components. | `boolean`                                   | `false`                    |
+| `errorMessage`            | `error-message`             | Message that should be displayed if an error occurs                                                                                                                                                                        | `string`                                    | `'Something bad happened'` |
+| `feedbackQuestionText`    | `feedback-question-text`    | Text for the feedback question. If empty, feedback component will not be shown.                                                                                                                                            | `string`                                    | `''`                       |
+| `feedbackThankYouText`    | `feedback-thank-you-text`   | Text for the thank you message after feedback submission. If empty, no thank you message will be shown.                                                                                                                    | `string`                                    | `''`                       |
+| `fontFamily`              | `font-family`               | Font family to use for the widget. Defaults to 'Lato, sans-serif'                                                                                                                                                          | `string`                                    | `'Lato, sans-serif'`       |
+| `initialPayload`          | `initial-payload`           | Data that should be sent on Chat Widget initialization                                                                                                                                                                     | `string`                                    | `''`                       |
+| `inputMessagePlaceholder` | `input-message-placeholder` | Message placeholder for input                                                                                                                                                                                              | `string`                                    | `'Type your message here'` |
+| `messageDelay`            | `message-delay`             | Indicates time between message is received and printed.                                                                                                                                                                    | `number`                                    | `600`                      |
+| `messageStyle`            | `message-style`             | Visual style for text messages. 'v1' uses the original bubble style; 'v2' uses the bivwak-style layout with avatar + rounded bubble. Defaults to 'v2'.                                                                     | `"v1" \| "v2"`                              | `MESSAGE_STYLE_V2`         |
+| `messageTimestamp`        | `message-timestamp`         | Format of the message timestamp                                                                                                                                                                                            | `string`                                    | `''`                       |
+| `restEnabled`             | `rest-enabled`              | If set to True, instead of the default WebSocket communication, the widget will use the HTTP protocol.                                                                                                                     | `boolean`                                   | `false`                    |
+| `senderId`                | `sender-id`                 | ID of a user engaged with the Chat Widget                                                                                                                                                                                  | `string`                                    | `''`                       |
+| `serverUrl` _(required)_  | `server-url`                | Url of the Rasa chatbot backend server (example: https://example.com)                                                                                                                                                      | `string`                                    | `undefined`                |
+| `sessionStartedText`      | `session-started-text`      | Text to display before the session start date in session divider                                                                                                                                                           | `string`                                    | `'Session started on'`     |
+| `streamMessages`          | `stream-messages`           | If set to True, bot messages will be received as stream (printing word by word).                                                                                                                                           | `boolean`                                   | `false`                    |
+| `widgetIcon`              | `widget-icon`               | Static icon for the widget                                                                                                                                                                                                 | `string`                                    | `''`                       |
+| `widgetTitle`             | `widget-title`              | Title of the Chat Widget                                                                                                                                                                                                   | `string`                                    | `'Rasa Widget'`            |
 
 
 ## Events
@@ -52,9 +57,9 @@
 
 ### Depends on
 
-- [rasa-session-divider](../components/session-devider)
 - [chat-message](../components/message)
 - [rasa-markdown-message](../components/markdown-message)
+- [rasa-session-divider](../components/session-devider)
 - [rasa-text-message-v2](../components/text-message-v2)
 - [rasa-text-message](../components/text-message)
 - [rasa-image-message](../components/image-message)
@@ -70,15 +75,16 @@
 - [rasa-conversation-feedback](../components/conversation-feedback)
 - rasa-icon-close-chat
 - rasa-icon-chat
+- rasa-icon-settings
 - [error-toast](../components/error-toast)
 - [rasa-chat-input](../components/rasa-chat-input)
 
 ### Graph
 ```mermaid
 graph TD;
-  rasa-chatbot-widget --> rasa-session-divider
   rasa-chatbot-widget --> chat-message
   rasa-chatbot-widget --> rasa-markdown-message
+  rasa-chatbot-widget --> rasa-session-divider
   rasa-chatbot-widget --> rasa-text-message-v2
   rasa-chatbot-widget --> rasa-text-message
   rasa-chatbot-widget --> rasa-image-message
@@ -94,11 +100,12 @@ graph TD;
   rasa-chatbot-widget --> rasa-conversation-feedback
   rasa-chatbot-widget --> rasa-icon-close-chat
   rasa-chatbot-widget --> rasa-icon-chat
+  rasa-chatbot-widget --> rasa-icon-settings
   rasa-chatbot-widget --> error-toast
   rasa-chatbot-widget --> rasa-chat-input
-  rasa-session-divider --> rasa-text
   chat-message --> rasa-icon-robot
   chat-message --> rasa-text
+  rasa-session-divider --> rasa-text
   rasa-text-message-v2 --> rasa-text
   rasa-text-message --> rasa-text
   rasa-image-message --> rasa-image

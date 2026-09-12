@@ -9,7 +9,6 @@ import { messageQueueService } from '../store/message-queue';
 import { widgetState } from '../store/widget-state-store';
 import { isValidURL } from '../utils/validate-url';
 import { broadcastChatHistoryEvent, receiveChatHistoryEvent } from '../utils/eventChannel';
-import { isMobile } from '../utils/isMobile';
 import { debounce } from '../utils/debounce';
 import {
   detectCsatButtons,
@@ -19,7 +18,20 @@ import {
   CsatLikeMessage,
 } from '../utils/csat';
 import { CONVERSATION_FEEDBACK_TIMINGS } from '../components/conversation-feedback/conversation-feedback.timings';
-import { DEBOUNCE_THRESHOLD, DISCONNECT_TIMEOUT, MARKDOWN_MESSAGE_TYPE, MESSAGE_STYLE_V2, MessageStyle } from './constants';
+import {
+  CapBubbleRadius,
+  CapDensity,
+  CapTheme,
+  CAP_BUBBLE_RADIUS_MEDIUM,
+  CAP_DENSITY_COMFORTABLE,
+  CAP_THEME_DARK,
+  CAP_THEME_LIGHT,
+  DEBOUNCE_THRESHOLD,
+  DISCONNECT_TIMEOUT,
+  MARKDOWN_MESSAGE_TYPE,
+  MESSAGE_STYLE_V2,
+  MessageStyle,
+} from './constants';
 import { looksLikeMarkdown } from '../utils/markdown-detector';
 
 /**
@@ -56,7 +68,8 @@ export class RasaChatbotWidget {
 
   @Element() el: HTMLRasaChatbotWidgetElement;
   @State() isOpen: boolean = false;
-  @State() isFullScreen: boolean = isMobile();
+  @State() isFullScreen: boolean = false;
+  @State() isSettingsPanelOpen: boolean = false;
   @State() messageHistory: Message[] = [];
   @State() messages: Message[] = [];
   @State() typingIndicator: boolean = false;
@@ -197,9 +210,11 @@ export class RasaChatbotWidget {
   @Prop() errorMessage: string = 'Something bad happened';
 
   /**
-   * Indicates whether the chat messenger can be toggled to full screen mode.
-   * */
-  @Prop() toggleFullScreen: boolean = false;
+   * When set to `true`, shows a fullscreen toggle button in the messenger header,
+   * allowing the user to expand/collapse the widget to full screen.
+   * Mirrors the `enableFullscreen` option from bivwak-components.
+   */
+  @Prop() enableFullscreen: boolean = false;
 
   /**
    * Message placeholder for input
@@ -242,6 +257,39 @@ export class RasaChatbotWidget {
    * */
   @Prop() messageStyle: MessageStyle = MESSAGE_STYLE_V2;
 
+  /**
+   * When set to `true`, shows a settings (⚙) button in the messenger header,
+   * opening a panel where the user can adjust theme, message bubbles, radius and density.
+   * Mirrors the `enableSettings` option from bivwak-components.
+   */
+  @Prop() enableSettings: boolean = false;
+
+  /**
+   * Colour scheme for the widget. `'light'` (default) or `'dark'`.
+   * Sets the `data-cap-theme` attribute on the host element.
+   */
+  @Prop() capTheme: CapTheme = CAP_THEME_LIGHT;
+
+  /**
+   * Corner radius preset for message bubbles.
+   * `'sharp'` | `'small'` | `'medium'` (default) | `'round'`.
+   * Sets the `data-cap-radius` attribute on the host element.
+   */
+  @Prop() capBubbleRadius: CapBubbleRadius = CAP_BUBBLE_RADIUS_MEDIUM;
+
+  /**
+   * Spacing density preset.
+   * `'compact'` | `'comfortable'` (default) | `'spacious'`.
+   * Sets the `data-cap-density` attribute on the host element.
+   */
+  @Prop() capDensity: CapDensity = CAP_DENSITY_COMFORTABLE;
+
+  /**
+   * When set to `false`, removes the bubble background and border from messages,
+   * displaying plain text. Sets `data-cap-bubbles="off"` on the host element.
+   */
+  @Prop() capBubbles: boolean = true;
+
   componentWillLoad() {
     const {
       serverUrl,
@@ -257,10 +305,15 @@ export class RasaChatbotWidget {
       streamMessages,
       autoOpen,
       errorMessage,
-      toggleFullScreen,
+      enableFullscreen,
+      enableSettings,
       inputMessagePlaceholder,
       restEnabled,
       messageStyle,
+      capTheme,
+      capBubbleRadius,
+      capDensity,
+      capBubbles,
     } = this;
     setConfigStore({
       serverUrl,
@@ -276,11 +329,19 @@ export class RasaChatbotWidget {
       messageDelay: streamMessages ? 0 : messageDelay,
       autoOpen,
       errorMessage,
-      toggleFullScreen,
+      enableFullscreen,
+      enableSettings,
       inputMessagePlaceholder,
       restEnabled,
       messageStyle,
+      capTheme,
+      capBubbleRadius,
+      capDensity,
+      capBubbles,
     });
+
+    // Apply data-cap-* appearance attributes on the host element
+    this.applyAppearanceAttributes();
     
     // Set the font family CSS custom property
     this.el.style.setProperty('--widget-font-family', this.fontFamily);
@@ -522,11 +583,17 @@ export class RasaChatbotWidget {
   private toggleOpenState = (): void => {
     const nextValue = !this.isOpen;
     this.isOpen = nextValue;
+    // Close the settings panel whenever the widget is toggled
+    this.isSettingsPanelOpen = false;
     this.client.reconnection(nextValue);
     clearTimeout(this.disconnectTimeout);
     this.disconnectTimeout = null;
     this.isOpen ? this.connect() : this.disconnect();
     this.emitChatWidgetOpenCloseEvents();
+  };
+
+  private toggleSettingsPanel = (): void => {
+    this.isSettingsPanelOpen = !this.isSettingsPanelOpen;
   };
 
   connectedCallback() {
@@ -628,6 +695,41 @@ export class RasaChatbotWidget {
     return this.isOpen ? 'Close Chat' : 'Open Chat';
   }
 
+  /**
+   * Applies the four `data-cap-*` appearance attributes on the host element
+   * from the current prop values. Called on first load and whenever any of the
+   * four appearance props change (via @Watch or from the settings panel).
+   */
+  private applyAppearanceAttributes() {
+    const host = this.el;
+    // data-cap-theme
+    if (this.capTheme === CAP_THEME_DARK) {
+      host.setAttribute('data-cap-theme', 'dark');
+    } else {
+      host.removeAttribute('data-cap-theme');
+    }
+    // data-cap-radius
+    host.setAttribute('data-cap-radius', this.capBubbleRadius);
+    // data-cap-density
+    host.setAttribute('data-cap-density', this.capDensity);
+    // data-cap-bubbles
+    if (!this.capBubbles) {
+      host.setAttribute('data-cap-bubbles', 'off');
+    } else {
+      host.removeAttribute('data-cap-bubbles');
+    }
+  }
+
+  /**
+   * Called by the settings panel (inside Messenger) when the user toggles an
+   * appearance option at runtime.
+   */
+  private handleAppearanceChange = (key: 'capTheme' | 'capBubbleRadius' | 'capDensity' | 'capBubbles', value: unknown) => {
+    (this as any)[key] = value;
+    setConfigStore({ [key]: value } as any);
+    this.applyAppearanceAttributes();
+  };
+
   private toggleFullscreenMode = () => {
     this.isFullScreen = !this.isFullScreen;
   };
@@ -650,6 +752,40 @@ export class RasaChatbotWidget {
     }
   }
 
+  @Watch('enableFullscreen')
+  onEnableFullscreenChange(newValue: boolean) {
+    setConfigStore({ enableFullscreen: newValue });
+  }
+
+  @Watch('enableSettings')
+  onEnableSettingsChange(newValue: boolean) {
+    setConfigStore({ enableSettings: newValue });
+  }
+
+  @Watch('capTheme')
+  onCapThemeChange(newValue: CapTheme) {
+    setConfigStore({ capTheme: newValue });
+    this.applyAppearanceAttributes();
+  }
+
+  @Watch('capBubbleRadius')
+  onCapBubbleRadiusChange(newValue: CapBubbleRadius) {
+    setConfigStore({ capBubbleRadius: newValue });
+    this.applyAppearanceAttributes();
+  }
+
+  @Watch('capDensity')
+  onCapDensityChange(newValue: CapDensity) {
+    setConfigStore({ capDensity: newValue });
+    this.applyAppearanceAttributes();
+  }
+
+  @Watch('capBubbles')
+  onCapBubblesChange(newValue: boolean) {
+    setConfigStore({ capBubbles: newValue });
+    this.applyAppearanceAttributes();
+  }
+
   @Watch('messages')
   onMessagesChange() {
     if (this.cachedMessages.length !== this.messages.length) {
@@ -658,6 +794,13 @@ export class RasaChatbotWidget {
   }
 
   private renderMessage(message: Message, isHistory = false, key) {
+    if ((message as any).type === MARKDOWN_MESSAGE_TYPE) {
+      return (
+        <chat-message sender={(message as any).sender} key={key} timestamp={(message as any).timestamp}>
+          <rasa-markdown-message html={(message as any).html}></rasa-markdown-message>
+        </chat-message>
+      );
+    }
     switch (message.type) {
       case MESSAGE_TYPES.SESSION_DIVIDER:
         return <rasa-session-divider sessionStartDate={message.startDate} sessionStartedText={this.sessionStartedText} key={key}></rasa-session-divider>;
@@ -677,12 +820,6 @@ export class RasaChatbotWidget {
         return (
           <chat-message sender={message.sender} key={key} timestamp={message.timestamp}>
             <rasa-text-message sender={message.sender} value={message.text} isHistory={isHistory}></rasa-text-message>
-          </chat-message>
-        );
-      case MARKDOWN_MESSAGE_TYPE:
-        return (
-          <chat-message sender={(message as any).sender} key={key} timestamp={(message as any).timestamp}>
-            <rasa-markdown-message html={(message as any).html}></rasa-markdown-message>
           </chat-message>
         );
       case MESSAGE_TYPES.IMAGE:
@@ -762,6 +899,15 @@ export class RasaChatbotWidget {
               isOpen={this.isOpen}
               toggleFullScreenMode={this.toggleFullscreenMode}
               isFullScreen={this.isFullScreen}
+              enableFullscreen={this.enableFullscreen}
+              enableSettings={this.enableSettings}
+              capTheme={this.capTheme}
+              capBubbleRadius={this.capBubbleRadius}
+              capDensity={this.capDensity}
+              capBubbles={this.capBubbles}
+              onAppearanceChange={this.handleAppearanceChange}
+              isSettingsPanelOpen={this.isSettingsPanelOpen}
+              onToggleSettingsPanel={this.toggleSettingsPanel}
               hasFeedback={this.showFeedback && this.isOpen && !this.isFeedbackDismissing}
               isFeedbackDismissing={this.isFeedbackDismissing}
             >

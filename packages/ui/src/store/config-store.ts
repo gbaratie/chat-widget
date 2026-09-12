@@ -1,5 +1,5 @@
 import { createStore } from '@stencil/store';
-import { MessageStyle, WIDGET_DEFAULT_CONFIGURATION } from '../rasa-chatbot-widget/constants';
+import { CapBubbleRadius, CapDensity, CapTheme, MessageStyle, WIDGET_DEFAULT_CONFIGURATION } from '../rasa-chatbot-widget/constants';
 
 export type WidgetConfig = {
   serverUrl: string;
@@ -14,11 +14,16 @@ export type WidgetConfig = {
   initialPayload: string;
   streamMessages: boolean;
   widgetTitle: string;
-  toggleFullScreen: boolean;
+  enableFullscreen: boolean;
+  enableSettings: boolean;
   senderId: string;
   widgetIcon: string;
   restEnabled: boolean;
   messageStyle: MessageStyle;
+  capTheme: CapTheme;
+  capBubbleRadius: CapBubbleRadius;
+  capDensity: CapDensity;
+  capBubbles: boolean;
 };
 
 const configStoreDefaults: WidgetConfig = {
@@ -34,11 +39,16 @@ const configStoreDefaults: WidgetConfig = {
   initialPayload: WIDGET_DEFAULT_CONFIGURATION.INITIAL_PAYLOAD,
   streamMessages: WIDGET_DEFAULT_CONFIGURATION.STREAM_MESSAGES,
   widgetTitle: WIDGET_DEFAULT_CONFIGURATION.WIDGET_TITLE,
-  toggleFullScreen: WIDGET_DEFAULT_CONFIGURATION.TOGGLE_FULLSCREEN,
+  enableFullscreen: WIDGET_DEFAULT_CONFIGURATION.ENABLE_FULLSCREEN,
+  enableSettings: WIDGET_DEFAULT_CONFIGURATION.ENABLE_SETTINGS,
   senderId: WIDGET_DEFAULT_CONFIGURATION.SENDER_ID,
   widgetIcon: WIDGET_DEFAULT_CONFIGURATION.WIDGET_ICON,
   restEnabled: WIDGET_DEFAULT_CONFIGURATION.REST_ENABLED,
   messageStyle: WIDGET_DEFAULT_CONFIGURATION.MESSAGE_STYLE,
+  capTheme: WIDGET_DEFAULT_CONFIGURATION.CAP_THEME,
+  capBubbleRadius: WIDGET_DEFAULT_CONFIGURATION.CAP_BUBBLE_RADIUS,
+  capDensity: WIDGET_DEFAULT_CONFIGURATION.CAP_DENSITY,
+  capBubbles: WIDGET_DEFAULT_CONFIGURATION.CAP_BUBBLES,
 };
 
 const { state } = createStore<WidgetConfig>({

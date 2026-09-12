@@ -19,9 +19,14 @@ describe('configStore', () => {
       messageTimestamp: '',
       streamMessages: false,
       widgetTitle: 'Rasa Widget',
-      toggleFullScreen: false,
+      enableFullscreen: false,
+      enableSettings: false,
       senderId: '',
       widgetIcon: '',
+      capTheme: 'light',
+      capBubbleRadius: 'medium',
+      capDensity: 'comfortable',
+      capBubbles: true,
     });
   });
 

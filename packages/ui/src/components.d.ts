@@ -7,7 +7,7 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { CarouselElement, QuickReply, QuickReplyMessage } from "@rasahq/chat-widget-sdk";
 import { BarItem, DonutSegment, SparklinePoint } from "./components/chart/rasa-chart";
-import { MessageStyle } from "./rasa-chatbot-widget/constants";
+import { CapBubbleRadius, CapDensity, CapTheme, MessageStyle } from "./rasa-chatbot-widget/constants";
 import { ChecklistItem } from "./components/checklist/rasa-checklist";
 import { ClaimStatus } from "./components/claim-card/rasa-claim-card";
 import { StepItem } from "./components/steps/rasa-steps";
@@ -24,7 +24,7 @@ import { SenderType } from "@rasahq/chat-widget-sdk/dist/types/common.types";
 import { UnavailableType } from "./components/unavailable/rasa-unavailable";
 export { CarouselElement, QuickReply, QuickReplyMessage } from "@rasahq/chat-widget-sdk";
 export { BarItem, DonutSegment, SparklinePoint } from "./components/chart/rasa-chart";
-export { MessageStyle } from "./rasa-chatbot-widget/constants";
+export { CapBubbleRadius, CapDensity, CapTheme, MessageStyle } from "./rasa-chatbot-widget/constants";
 export { ChecklistItem } from "./components/checklist/rasa-checklist";
 export { ClaimStatus } from "./components/claim-card/rasa-claim-card";
 export { StepItem } from "./components/steps/rasa-steps";
@@ -130,6 +130,22 @@ export namespace Components {
          */
         "botIcon": string;
         /**
+          * Corner radius preset for message bubbles. `'sharp'` | `'small'` | `'medium'` (default) | `'round'`. Sets the `data-cap-radius` attribute on the host element.
+         */
+        "capBubbleRadius": CapBubbleRadius;
+        /**
+          * When set to `false`, removes the bubble background and border from messages, displaying plain text. Sets `data-cap-bubbles="off"` on the host element.
+         */
+        "capBubbles": boolean;
+        /**
+          * Spacing density preset. `'compact'` | `'comfortable'` (default) | `'spacious'`. Sets the `data-cap-density` attribute on the host element.
+         */
+        "capDensity": CapDensity;
+        /**
+          * Colour scheme for the widget. `'light'` (default) or `'dark'`. Sets the `data-cap-theme` attribute on the host element.
+         */
+        "capTheme": CapTheme;
+        /**
           * Indicates if a message timestamp should be displayed
          */
         "displayTimestamp": boolean;
@@ -137,6 +153,14 @@ export namespace Components {
           * If set to True, shows conversation feedback component at the bottom of the chat.
          */
         "enableFeedback": boolean;
+        /**
+          * When set to `true`, shows a fullscreen toggle button in the messenger header, allowing the user to expand/collapse the widget to full screen. Mirrors the `enableFullscreen` option from bivwak-components.
+         */
+        "enableFullscreen": boolean;
+        /**
+          * When set to `true`, shows a settings (⚙) button in the messenger header, opening a panel where the user can adjust theme, message bubbles, radius and density. Mirrors the `enableSettings` option from bivwak-components.
+         */
+        "enableSettings": boolean;
         /**
           * Message that should be displayed if an error occurs
          */
@@ -193,10 +217,6 @@ export namespace Components {
           * If set to True, bot messages will be received as stream (printing word by word).
          */
         "streamMessages": boolean;
-        /**
-          * Indicates whether the chat messenger can be toggled to full screen mode.
-         */
-        "toggleFullScreen": boolean;
         /**
           * Static icon for the widget
          */
@@ -588,6 +608,28 @@ export namespace Components {
         "size"?: number;
     }
     interface RasaIconRobot {
+        /**
+          * (optional) When using the icon standalone, make it meaningful for accessibility
+         */
+        "accessibilityTitle"?: string;
+        /**
+          * (optional) Alias for `fill`
+         */
+        "color"?: string;
+        /**
+          * (optional) If `true` the SVG element will get `aria-hidden="true"`
+         */
+        "decorative"?: boolean;
+        /**
+          * (optional) Sets the icon color via the `fill` attribute
+         */
+        "fill"?: string;
+        /**
+          * (optional) The width and height in pixels
+         */
+        "size"?: number;
+    }
+    interface RasaIconSettings {
         /**
           * (optional) When using the icon standalone, make it meaningful for accessibility
          */
@@ -1404,6 +1446,12 @@ declare global {
         prototype: HTMLRasaIconRobotElement;
         new (): HTMLRasaIconRobotElement;
     };
+    interface HTMLRasaIconSettingsElement extends Components.RasaIconSettings, HTMLStencilElement {
+    }
+    var HTMLRasaIconSettingsElement: {
+        prototype: HTMLRasaIconSettingsElement;
+        new (): HTMLRasaIconSettingsElement;
+    };
     interface HTMLRasaImageElement extends Components.RasaImage, HTMLStencilElement {
     }
     var HTMLRasaImageElement: {
@@ -1701,6 +1749,7 @@ declare global {
         "rasa-icon-paper-plane": HTMLRasaIconPaperPlaneElement;
         "rasa-icon-paperclip": HTMLRasaIconPaperclipElement;
         "rasa-icon-robot": HTMLRasaIconRobotElement;
+        "rasa-icon-settings": HTMLRasaIconSettingsElement;
         "rasa-image": HTMLRasaImageElement;
         "rasa-image-message": HTMLRasaImageMessageElement;
         "rasa-inline-form": HTMLRasaInlineFormElement;
@@ -1827,6 +1876,22 @@ declare namespace LocalJSX {
          */
         "botIcon"?: string;
         /**
+          * Corner radius preset for message bubbles. `'sharp'` | `'small'` | `'medium'` (default) | `'round'`. Sets the `data-cap-radius` attribute on the host element.
+         */
+        "capBubbleRadius"?: CapBubbleRadius;
+        /**
+          * When set to `false`, removes the bubble background and border from messages, displaying plain text. Sets `data-cap-bubbles="off"` on the host element.
+         */
+        "capBubbles"?: boolean;
+        /**
+          * Spacing density preset. `'compact'` | `'comfortable'` (default) | `'spacious'`. Sets the `data-cap-density` attribute on the host element.
+         */
+        "capDensity"?: CapDensity;
+        /**
+          * Colour scheme for the widget. `'light'` (default) or `'dark'`. Sets the `data-cap-theme` attribute on the host element.
+         */
+        "capTheme"?: CapTheme;
+        /**
           * Indicates if a message timestamp should be displayed
          */
         "displayTimestamp"?: boolean;
@@ -1834,6 +1899,14 @@ declare namespace LocalJSX {
           * If set to True, shows conversation feedback component at the bottom of the chat.
          */
         "enableFeedback"?: boolean;
+        /**
+          * When set to `true`, shows a fullscreen toggle button in the messenger header, allowing the user to expand/collapse the widget to full screen. Mirrors the `enableFullscreen` option from bivwak-components.
+         */
+        "enableFullscreen"?: boolean;
+        /**
+          * When set to `true`, shows a settings (⚙) button in the messenger header, opening a panel where the user can adjust theme, message bubbles, radius and density. Mirrors the `enableSettings` option from bivwak-components.
+         */
+        "enableSettings"?: boolean;
         /**
           * Message that should be displayed if an error occurs
          */
@@ -1926,10 +1999,6 @@ declare namespace LocalJSX {
           * If set to True, bot messages will be received as stream (printing word by word).
          */
         "streamMessages"?: boolean;
-        /**
-          * Indicates whether the chat messenger can be toggled to full screen mode.
-         */
-        "toggleFullScreen"?: boolean;
         /**
           * Static icon for the widget
          */
@@ -2333,6 +2402,28 @@ declare namespace LocalJSX {
         "size"?: number;
     }
     interface RasaIconRobot {
+        /**
+          * (optional) When using the icon standalone, make it meaningful for accessibility
+         */
+        "accessibilityTitle"?: string;
+        /**
+          * (optional) Alias for `fill`
+         */
+        "color"?: string;
+        /**
+          * (optional) If `true` the SVG element will get `aria-hidden="true"`
+         */
+        "decorative"?: boolean;
+        /**
+          * (optional) Sets the icon color via the `fill` attribute
+         */
+        "fill"?: string;
+        /**
+          * (optional) The width and height in pixels
+         */
+        "size"?: number;
+    }
+    interface RasaIconSettings {
         /**
           * (optional) When using the icon standalone, make it meaningful for accessibility
          */
@@ -2795,6 +2886,7 @@ declare namespace LocalJSX {
         "rasa-icon-paper-plane": RasaIconPaperPlane;
         "rasa-icon-paperclip": RasaIconPaperclip;
         "rasa-icon-robot": RasaIconRobot;
+        "rasa-icon-settings": RasaIconSettings;
         "rasa-image": RasaImage;
         "rasa-image-message": RasaImageMessage;
         "rasa-inline-form": RasaInlineForm;
@@ -2917,6 +3009,7 @@ declare module "@stencil/core" {
             "rasa-icon-paper-plane": LocalJSX.RasaIconPaperPlane & JSXBase.HTMLAttributes<HTMLRasaIconPaperPlaneElement>;
             "rasa-icon-paperclip": LocalJSX.RasaIconPaperclip & JSXBase.HTMLAttributes<HTMLRasaIconPaperclipElement>;
             "rasa-icon-robot": LocalJSX.RasaIconRobot & JSXBase.HTMLAttributes<HTMLRasaIconRobotElement>;
+            "rasa-icon-settings": LocalJSX.RasaIconSettings & JSXBase.HTMLAttributes<HTMLRasaIconSettingsElement>;
             "rasa-image": LocalJSX.RasaImage & JSXBase.HTMLAttributes<HTMLRasaImageElement>;
             "rasa-image-message": LocalJSX.RasaImageMessage & JSXBase.HTMLAttributes<HTMLRasaImageMessageElement>;
             /**

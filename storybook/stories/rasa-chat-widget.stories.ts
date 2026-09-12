@@ -38,7 +38,12 @@ export default {
 
     // ── Features ──────────────────────────────────────────────────────
     autoOpen: { table: tableFeatures },
-    toggleFullScreen: { table: tableFeatures },
+    enableFullscreen: { table: tableFeatures },
+    enableSettings: { table: tableFeatures },
+    capTheme: { table: tableFeatures },
+    capBubbleRadius: { table: tableFeatures },
+    capDensity: { table: tableFeatures },
+    capBubbles: { table: tableFeatures },
     displayTimestamp: { table: tableFeatures },
     messageTimestamp: { table: tableFeatures },
     messageDelay: { table: tableFeatures },
