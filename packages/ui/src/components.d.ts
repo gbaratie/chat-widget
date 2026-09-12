@@ -6,8 +6,10 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { unknown as CarouselElement, unknown as QuickReply, unknown as QuickReplyMessage } from "@rasahq/chat-widget-sdk";
+import { MessageStyle } from "./rasa-chatbot-widget/constants";
 import { unknown as SenderType } from "@rasahq/chat-widget-sdk/dist/types/common.types";
 export { unknown as CarouselElement, unknown as QuickReply, unknown as QuickReplyMessage } from "@rasahq/chat-widget-sdk";
+export { MessageStyle } from "./rasa-chatbot-widget/constants";
 export { unknown as SenderType } from "@rasahq/chat-widget-sdk/dist/types/common.types";
 export namespace Components {
     interface ChatMessage {
@@ -109,6 +111,10 @@ export namespace Components {
           * Indicates time between message is received and printed.
          */
         "messageDelay": number;
+        /**
+          * Visual style for text messages. 'v1' uses the original bubble style; 'v2' uses the bivwak-style layout with avatar + rounded bubble. Defaults to 'v2'.
+         */
+        "messageStyle": MessageStyle;
         /**
           * Format of the message timestamp
          */
@@ -558,6 +564,20 @@ export namespace Components {
          */
         "value": string;
     }
+    interface RasaTextMessageV2 {
+        /**
+          * Is message from history
+         */
+        "isHistory": boolean;
+        /**
+          * Who sent the message
+         */
+        "sender": SenderType;
+        /**
+          * Message value
+         */
+        "value": string;
+    }
     interface RasaTypingIndicator {
     }
     interface RasaTypingIndicatorV2 {
@@ -917,6 +937,12 @@ declare global {
         prototype: HTMLRasaTextMessageElement;
         new (): HTMLRasaTextMessageElement;
     };
+    interface HTMLRasaTextMessageV2Element extends Components.RasaTextMessageV2, HTMLStencilElement {
+    }
+    var HTMLRasaTextMessageV2Element: {
+        prototype: HTMLRasaTextMessageV2Element;
+        new (): HTMLRasaTextMessageV2Element;
+    };
     interface HTMLRasaTypingIndicatorElement extends Components.RasaTypingIndicator, HTMLStencilElement {
     }
     var HTMLRasaTypingIndicatorElement: {
@@ -966,6 +992,7 @@ declare global {
         "rasa-session-divider": HTMLRasaSessionDividerElement;
         "rasa-text": HTMLRasaTextElement;
         "rasa-text-message": HTMLRasaTextMessageElement;
+        "rasa-text-message-v2": HTMLRasaTextMessageV2Element;
         "rasa-typing-indicator": HTMLRasaTypingIndicatorElement;
         "rasa-typing-indicator-v2": HTMLRasaTypingIndicatorV2Element;
         "rasa-video": HTMLRasaVideoElement;
@@ -1083,6 +1110,10 @@ declare namespace LocalJSX {
           * Indicates time between message is received and printed.
          */
         "messageDelay"?: number;
+        /**
+          * Visual style for text messages. 'v1' uses the original bubble style; 'v2' uses the bivwak-style layout with avatar + rounded bubble. Defaults to 'v2'.
+         */
+        "messageStyle"?: MessageStyle;
         /**
           * Format of the message timestamp
          */
@@ -1595,6 +1626,20 @@ declare namespace LocalJSX {
          */
         "value"?: string;
     }
+    interface RasaTextMessageV2 {
+        /**
+          * Is message from history
+         */
+        "isHistory"?: boolean;
+        /**
+          * Who sent the message
+         */
+        "sender"?: SenderType;
+        /**
+          * Message value
+         */
+        "value"?: string;
+    }
     interface RasaTypingIndicator {
     }
     interface RasaTypingIndicatorV2 {
@@ -1656,6 +1701,7 @@ declare namespace LocalJSX {
         "rasa-session-divider": RasaSessionDivider;
         "rasa-text": RasaText;
         "rasa-text-message": RasaTextMessage;
+        "rasa-text-message-v2": RasaTextMessageV2;
         "rasa-typing-indicator": RasaTypingIndicator;
         "rasa-typing-indicator-v2": RasaTypingIndicatorV2;
         "rasa-video": RasaVideo;
@@ -1695,6 +1741,7 @@ declare module "@stencil/core" {
             "rasa-session-divider": LocalJSX.RasaSessionDivider & JSXBase.HTMLAttributes<HTMLRasaSessionDividerElement>;
             "rasa-text": LocalJSX.RasaText & JSXBase.HTMLAttributes<HTMLRasaTextElement>;
             "rasa-text-message": LocalJSX.RasaTextMessage & JSXBase.HTMLAttributes<HTMLRasaTextMessageElement>;
+            "rasa-text-message-v2": LocalJSX.RasaTextMessageV2 & JSXBase.HTMLAttributes<HTMLRasaTextMessageV2Element>;
             "rasa-typing-indicator": LocalJSX.RasaTypingIndicator & JSXBase.HTMLAttributes<HTMLRasaTypingIndicatorElement>;
             "rasa-typing-indicator-v2": LocalJSX.RasaTypingIndicatorV2 & JSXBase.HTMLAttributes<HTMLRasaTypingIndicatorV2Element>;
             "rasa-video": LocalJSX.RasaVideo & JSXBase.HTMLAttributes<HTMLRasaVideoElement>;

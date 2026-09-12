@@ -12,6 +12,7 @@ describe('configStore', () => {
       errorMessage: 'Something bad happened',
       inputMessagePlaceholder: 'Type your message here',
       initialPayload: '',
+      messageStyle: 'v2',
       restEnabled: false,
       serverUrl: '',
       messageDelay: 600,

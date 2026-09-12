@@ -43,6 +43,7 @@
  - [rasa-quick-reply](../quick-reply)
  - [rasa-session-divider](../session-devider)
  - [rasa-text-message](../text-message)
+ - [rasa-text-message-v2](../text-message-v2)
 
 ### Graph
 ```mermaid
@@ -56,6 +57,7 @@ graph TD;
   rasa-quick-reply --> rasa-text
   rasa-session-divider --> rasa-text
   rasa-text-message --> rasa-text
+  rasa-text-message-v2 --> rasa-text
   style rasa-text fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

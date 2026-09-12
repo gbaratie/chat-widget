@@ -1,5 +1,5 @@
 import { createStore } from '@stencil/store';
-import { WIDGET_DEFAULT_CONFIGURATION } from '../rasa-chatbot-widget/constants';
+import { MessageStyle, WIDGET_DEFAULT_CONFIGURATION } from '../rasa-chatbot-widget/constants';
 
 export type WidgetConfig = {
   serverUrl: string;
@@ -18,6 +18,7 @@ export type WidgetConfig = {
   senderId: string;
   widgetIcon: string;
   restEnabled: boolean;
+  messageStyle: MessageStyle;
 };
 
 const configStoreDefaults: WidgetConfig = {
@@ -37,6 +38,7 @@ const configStoreDefaults: WidgetConfig = {
   senderId: WIDGET_DEFAULT_CONFIGURATION.SENDER_ID,
   widgetIcon: WIDGET_DEFAULT_CONFIGURATION.WIDGET_ICON,
   restEnabled: WIDGET_DEFAULT_CONFIGURATION.REST_ENABLED,
+  messageStyle: WIDGET_DEFAULT_CONFIGURATION.MESSAGE_STYLE,
 };
 
 const { state } = createStore<WidgetConfig>({

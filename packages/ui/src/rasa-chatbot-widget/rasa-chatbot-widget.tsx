@@ -19,7 +19,7 @@ import {
   CsatLikeMessage,
 } from '../utils/csat';
 import { CONVERSATION_FEEDBACK_TIMINGS } from '../components/conversation-feedback/conversation-feedback.timings';
-import { DEBOUNCE_THRESHOLD, DISCONNECT_TIMEOUT, MARKDOWN_MESSAGE_TYPE } from './constants';
+import { DEBOUNCE_THRESHOLD, DISCONNECT_TIMEOUT, MARKDOWN_MESSAGE_TYPE, MESSAGE_STYLE_V2, MessageStyle } from './constants';
 import { looksLikeMarkdown } from '../utils/markdown-detector';
 
 /**
@@ -236,6 +236,12 @@ export class RasaChatbotWidget {
    * */
   @Prop() fontFamily: string = 'Lato, sans-serif';
 
+  /**
+   * Visual style for text messages. 'v1' uses the original bubble style;
+   * 'v2' uses the bivwak-style layout with avatar + rounded bubble. Defaults to 'v2'.
+   * */
+  @Prop() messageStyle: MessageStyle = MESSAGE_STYLE_V2;
+
   componentWillLoad() {
     const {
       serverUrl,
@@ -254,6 +260,7 @@ export class RasaChatbotWidget {
       toggleFullScreen,
       inputMessagePlaceholder,
       restEnabled,
+      messageStyle,
     } = this;
     setConfigStore({
       serverUrl,
@@ -272,6 +279,7 @@ export class RasaChatbotWidget {
       toggleFullScreen,
       inputMessagePlaceholder,
       restEnabled,
+      messageStyle,
     });
     
     // Set the font family CSS custom property
@@ -659,6 +667,11 @@ export class RasaChatbotWidget {
             <chat-message sender={message.sender} key={key} timestamp={message.timestamp}>
               <rasa-markdown-message html={message.text}></rasa-markdown-message>
             </chat-message>
+          );
+        }
+        if (configStore().messageStyle === MESSAGE_STYLE_V2) {
+          return (
+            <rasa-text-message-v2 key={key} sender={message.sender} value={message.text} isHistory={isHistory}></rasa-text-message-v2>
           );
         }
         return (
