@@ -25,8 +25,8 @@ export const renderWithAttributes = (tag: string) => (props: any) => {
   const styleTag = cssVars ? `<style>:root { ${cssVars} }</style>` : '';
   
   if (args.length === 0) {
-    return `<${tag}>${styleTag}</${tag}>`;
+    return `${styleTag}<${tag}></${tag}>`;
   }
 
-  return `<${tag} ${args}>${styleTag}</${tag}>`;
+  return `${styleTag}<${tag} ${args}></${tag}>`;
 };

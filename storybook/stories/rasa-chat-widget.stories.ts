@@ -5,6 +5,10 @@ import {
 import { styleTokens } from "../addons/doc-style-tokens";
 import { renderWithAttributes } from "../utils/renderWithAttributes";
 
+const tableBackend = { category: "Backend Settings" };
+const tableHighLevel = { category: "High-Level Customization" };
+const tableFeatures = { category: "Features" };
+
 // Default export for Storybook
 export default {
   title: "Widget/Rasa Chat Widget",
@@ -18,7 +22,38 @@ export default {
       },
     },
   },
-  argTypes: styleTokens,
+  argTypes: {
+    // ── Backend Settings ──────────────────────────────────────────────
+    serverUrl: { table: tableBackend },
+    authenticationToken: { table: tableBackend },
+    restEnabled: { table: tableBackend },
+    senderId: { table: tableBackend },
+    initialPayload: { table: tableBackend },
+
+    // ── High-Level Customization ──────────────────────────────────────
+    widgetTitle: { table: tableHighLevel },
+    widgetIcon: { table: tableHighLevel },
+    botIcon: { table: tableHighLevel },
+    fontFamily: { table: tableHighLevel },
+
+    // ── Features ──────────────────────────────────────────────────────
+    autoOpen: { table: tableFeatures },
+    toggleFullScreen: { table: tableFeatures },
+    displayTimestamp: { table: tableFeatures },
+    messageTimestamp: { table: tableFeatures },
+    messageDelay: { table: tableFeatures },
+    streamMessages: { table: tableFeatures },
+    messageStyle: { table: tableFeatures },
+    enableFeedback: { table: tableFeatures },
+    feedbackQuestionText: { table: tableFeatures },
+    feedbackThankYouText: { table: tableFeatures },
+    sessionStartedText: { table: tableFeatures },
+    errorMessage: { table: tableFeatures },
+    inputMessagePlaceholder: { table: tableFeatures },
+
+    // ── Style tokens (categories set in doc-style-tokens/index.ts) ────
+    ...styleTokens,
+  },
   render: renderWithAttributes("rasa-chatbot-widget"),
 };
 
