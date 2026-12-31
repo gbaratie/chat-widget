@@ -28,6 +28,6 @@
   },
   "dependencies": {
     "@rasahq/chat-widget-ui": "^0.1.1",
-    "storybook": "^8.1.10"
+    "storybook": "^8.6.20"
   }
 }
